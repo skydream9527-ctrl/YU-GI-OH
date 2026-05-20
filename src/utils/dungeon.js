@@ -18,6 +18,43 @@ const ROOM_DISTRIBUTION = {
   [ROOM_TYPES.REST]: 0.15
 }
 
+const BASE_ROOM_COUNT = 15
+const MAX_ROOM_COUNT = 20
+const ROOM_COUNT_DIVISOR = 5
+const ELITE_ROOM_POSITIONS = [0.6, 0.8]
+const RELIC_SELECT_COUNT = 3
+const ENEMY_STAT_SCALE_PER_LEVEL = 0.05
+const BOSS_ATK_MULTIPLIER = 1.5
+const BOSS_HP_MULTIPLIER = 2
+const BOSS_LEVEL_MULTIPLIER = 5
+const ELITE_LEVEL_BONUS = 5
+const ENEMY_LEVEL_VARIANCE = 3
+const CHAPTER_LEVEL_MULTIPLIER = 3
+const DIFFICULTY_DIVISOR = 2
+const MAX_DIFFICULTY = 10
+const MONSTER_RARITY_CHAPTER_THRESHOLDS = { early: 3, mid: 7 }
+const BASE_GOLD_REWARD = 50
+const GOLD_PER_CHAPTER = 20
+const ELITE_GOLD_BONUS = 100
+const BASE_EXP_REWARD = 30
+const EXP_PER_CHAPTER = 10
+const ELITE_EXP_BONUS = 50
+const BOSS_BASE_GOLD = 200
+const BOSS_GOLD_PER_CHAPTER = 50
+const BOSS_BASE_EXP = 100
+const BOSS_EXP_PER_CHAPTER = 30
+const BOSS_STONE_BASE_AMOUNT = 1
+const BOSS_STONE_CHAPTER_DIVISOR = 5
+const SHOP_HEAL_COST_BASE = 100
+const SHOP_HEAL_COST_PER_CHAPTER = 20
+const SHOP_HEAL_PERCENT = 0.3
+const SHOP_RELIC_COST_BASE = 300
+const SHOP_RELIC_COST_PER_CHAPTER = 50
+const SHOP_MATERIAL_COST_BASE = 200
+const SHOP_MATERIAL_COST_PER_CHAPTER = 30
+const MAX_ENEMIES_PER_BATTLE = 2
+const MIN_ENEMIES_PER_BATTLE = 1
+
 export function generateDungeon(chapter) {
   const roomCount = calculateRoomCount(chapter)
   const difficulty = calculateDifficulty(chapter)
@@ -26,7 +63,7 @@ export function generateDungeon(chapter) {
   // Generate rooms
   for (let i = 0; i < roomCount; i++) {
     const isLastRoom = i === roomCount - 1
-    const isEliteRoom = i === Math.floor(roomCount * 0.6) || i === Math.floor(roomCount * 0.8)
+    const isEliteRoom = ELITE_ROOM_POSITIONS.some(pos => i === Math.floor(roomCount * pos))
     
     let roomType
     if (isLastRoom) {
@@ -49,19 +86,18 @@ export function generateDungeon(chapter) {
     difficulty,
     rooms,
     paths,
-    relics: selectRelics(3),
+    relics: selectRelics(RELIC_SELECT_COUNT),
     currentRoomIndex: 0
   }
 }
 
 function calculateRoomCount(chapter) {
-  const baseCount = 15
-  const extraRooms = Math.floor(chapter / 5)
-  return Math.min(20, baseCount + extraRooms)
+  const extraRooms = Math.floor(chapter / ROOM_COUNT_DIVISOR)
+  return Math.min(MAX_ROOM_COUNT, BASE_ROOM_COUNT + extraRooms)
 }
 
 export function calculateDifficulty(chapter) {
-  return Math.min(10, Math.floor(chapter / 2) + 1)
+  return Math.min(MAX_DIFFICULTY, Math.floor(chapter / DIFFICULTY_DIVISOR) + 1)
 }
 
 function selectRoomType() {
@@ -126,19 +162,22 @@ function createRoom(type, chapter, difficulty, index) {
 }
 
 function generateEnemies(chapter, difficulty, isElite) {
-  const count = isElite ? 1 : Math.floor(Math.random() * 2) + 1
+  if (monstersData.length === 0) return []
+  const count = isElite ? 1 : Math.floor(Math.random() * MAX_ENEMIES_PER_BATTLE) + MIN_ENEMIES_PER_BATTLE
   const enemies = []
   
   for (let i = 0; i < count; i++) {
     const monster = selectRandomMonster(chapter)
+    if (!monster) continue
     const level = calculateEnemyLevel(chapter, difficulty, isElite)
+    const statMultiplier = 1 + (level - 1) * ENEMY_STAT_SCALE_PER_LEVEL
     enemies.push({
       ...monster,
       level,
-      atk: Math.floor(monster.baseAtk * (1 + (level - 1) * 0.05)),
-      def: Math.floor(monster.baseDef * (1 + (level - 1) * 0.05)),
-      hp: Math.floor(monster.baseHp * (1 + (level - 1) * 0.05)),
-      maxHp: Math.floor(monster.baseHp * (1 + (level - 1) * 0.05))
+      atk: Math.floor(monster.baseAtk * statMultiplier),
+      def: Math.floor(monster.baseDef * statMultiplier),
+      hp: Math.floor(monster.baseHp * statMultiplier),
+      maxHp: Math.floor(monster.baseHp * statMultiplier)
     })
   }
   
@@ -146,43 +185,47 @@ function generateEnemies(chapter, difficulty, isElite) {
 }
 
 function generateBossEnemy(chapter) {
+  if (monstersData.length === 0) return []
   let bossMonsters = monstersData.filter(m => m.rarity === 'SR' || m.rarity === 'SSR')
   if (bossMonsters.length === 0) {
     bossMonsters = monstersData
   }
   const boss = bossMonsters[Math.floor(Math.random() * bossMonsters.length)]
-  const level = chapter * 5
+  const level = chapter * BOSS_LEVEL_MULTIPLIER
+  const statMultiplier = 1 + (level - 1) * ENEMY_STAT_SCALE_PER_LEVEL
   
   return [{
     ...boss,
     level,
-    atk: Math.floor(boss.baseAtk * (1 + (level - 1) * 0.05) * 1.5),
-    def: Math.floor(boss.baseDef * (1 + (level - 1) * 0.05) * 1.5),
-    hp: Math.floor(boss.baseHp * (1 + (level - 1) * 0.05) * 2),
-    maxHp: Math.floor(boss.baseHp * (1 + (level - 1) * 0.05) * 2),
+    atk: Math.floor(boss.baseAtk * statMultiplier * BOSS_ATK_MULTIPLIER),
+    def: Math.floor(boss.baseDef * statMultiplier * BOSS_ATK_MULTIPLIER),
+    hp: Math.floor(boss.baseHp * statMultiplier * BOSS_HP_MULTIPLIER),
+    maxHp: Math.floor(boss.baseHp * statMultiplier * BOSS_HP_MULTIPLIER),
     isBoss: true
   }]
 }
 
 function selectRandomMonster(chapter) {
+  if (monstersData.length === 0) return null
   const availableMonsters = monstersData.filter(m => {
-    if (chapter <= 3) return m.rarity === 'N' || m.rarity === 'R'
-    if (chapter <= 7) return m.rarity === 'R' || m.rarity === 'SR'
+    if (chapter <= MONSTER_RARITY_CHAPTER_THRESHOLDS.early) return m.rarity === 'N' || m.rarity === 'R'
+    if (chapter <= MONSTER_RARITY_CHAPTER_THRESHOLDS.mid) return m.rarity === 'R' || m.rarity === 'SR'
     return true
   })
+  if (availableMonsters.length === 0) return monstersData[0]
   return availableMonsters[Math.floor(Math.random() * availableMonsters.length)]
 }
 
 function calculateEnemyLevel(chapter, difficulty, isElite) {
-  const baseLevel = chapter * 3
-  const eliteBonus = isElite ? 5 : 0
-  return baseLevel + eliteBonus + Math.floor(Math.random() * 3)
+  const baseLevel = chapter * CHAPTER_LEVEL_MULTIPLIER
+  const eliteBonus = isElite ? ELITE_LEVEL_BONUS : 0
+  return baseLevel + eliteBonus + Math.floor(Math.random() * ENEMY_LEVEL_VARIANCE)
 }
 
 function generateRewards(chapter, isElite) {
   const rewards = {
-    gold: 50 + chapter * 20 + (isElite ? 100 : 0),
-    exp: 30 + chapter * 10 + (isElite ? 50 : 0)
+    gold: BASE_GOLD_REWARD + chapter * GOLD_PER_CHAPTER + (isElite ? ELITE_GOLD_BONUS : 0),
+    exp: BASE_EXP_REWARD + chapter * EXP_PER_CHAPTER + (isElite ? ELITE_EXP_BONUS : 0)
   }
   
   if (isElite) {
@@ -196,28 +239,34 @@ function generateRewards(chapter, isElite) {
 
 function generateBossRewards(chapter) {
   return {
-    gold: 200 + chapter * 50,
-    exp: 100 + chapter * 30,
+    gold: BOSS_BASE_GOLD + chapter * BOSS_GOLD_PER_CHAPTER,
+    exp: BOSS_BASE_EXP + chapter * BOSS_EXP_PER_CHAPTER,
     materials: [
-      { name: 'summonStone', amount: 1 + Math.floor(chapter / 5) }
+      { name: 'summonStone', amount: BOSS_STONE_BASE_AMOUNT + Math.floor(chapter / BOSS_STONE_CHAPTER_DIVISOR) }
     ]
   }
 }
 
 function selectRandomEvent() {
+  if (eventsData.length === 0) return null
   return eventsData[Math.floor(Math.random() * eventsData.length)]
 }
 
 function generateShopItems(chapter) {
   return [
-    { type: 'heal', name: '治疗药水', cost: 100 + chapter * 20, effect: { healPercent: 0.3 } },
-    { type: 'relic', name: '随机遗物', cost: 300 + chapter * 50, effect: { randomRelic: true } },
-    { type: 'material', name: '召唤石碎片', cost: 200 + chapter * 30, effect: { material: 'summonStoneFragment', amount: 1 } }
+    { type: 'heal', name: '治疗药水', cost: SHOP_HEAL_COST_BASE + chapter * SHOP_HEAL_COST_PER_CHAPTER, effect: { healPercent: SHOP_HEAL_PERCENT } },
+    { type: 'relic', name: '随机遗物', cost: SHOP_RELIC_COST_BASE + chapter * SHOP_RELIC_COST_PER_CHAPTER, effect: { randomRelic: true } },
+    { type: 'material', name: '召唤石碎片', cost: SHOP_MATERIAL_COST_BASE + chapter * SHOP_MATERIAL_COST_PER_CHAPTER, effect: { material: 'summonStoneFragment', amount: 1 } }
   ]
 }
 
 function selectRelics(count) {
-  const shuffled = [...relicsData].sort(() => Math.random() - 0.5)
+  if (relicsData.length === 0) return []
+  const shuffled = [...relicsData]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
   return shuffled.slice(0, count)
 }
 
