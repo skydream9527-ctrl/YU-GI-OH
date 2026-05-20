@@ -4,13 +4,17 @@ import AdventureView from '@/views/AdventureView.vue'
 import CardsView from '@/views/CardsView.vue'
 import SummonView from '@/views/SummonView.vue'
 import SettingsView from '@/views/SettingsView.vue'
+import DungeonView from '@/views/DungeonView.vue'
+import BattleView from '@/views/BattleView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
   { path: '/adventure', component: AdventureView },
   { path: '/cards', component: CardsView },
   { path: '/summon', component: SummonView },
-  { path: '/settings', component: SettingsView }
+  { path: '/settings', component: SettingsView },
+  { path: '/dungeon/:chapter', component: DungeonView, props: true },
+  { path: '/battle/:roomId', component: BattleView, props: true }
 ]
 
 const router = createRouter({
