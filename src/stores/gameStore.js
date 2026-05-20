@@ -53,7 +53,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   function addToTeam(cardId) {
-    if (team.value.length < 4) {
+    if (team.value.length < 4 && !team.value.some(c => c.id === cardId)) {
       const card = cards.value.find(c => c.id === cardId)
       if (card) {
         team.value.push(card)
