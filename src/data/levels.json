@@ -1,0 +1,73 @@
+{
+  "chapters": [
+    {
+      "id": "chapter_1",
+      "name": "新手森林",
+      "levels": [
+        {
+          "id": "1-1",
+          "name": "森林入口",
+          "type": "normal",
+          "recommendedLevel": 1,
+          "enemies": [
+            { "monsterId": "fire_monster_001", "level": 1 }
+          ],
+          "drops": {
+            "cards": ["fire_monster_001"],
+            "materials": ["gold", "basic_material"],
+            "gold": 100
+          }
+        },
+        {
+          "id": "1-2",
+          "name": "精灵营地",
+          "type": "normal",
+          "recommendedLevel": 5,
+          "enemies": [
+            { "monsterId": "elf_001", "level": 5 }
+          ],
+          "drops": {
+            "cards": ["elf_001"],
+            "materials": ["nature_material"],
+            "gold": 150
+          }
+        },
+        {
+          "id": "1-3",
+          "name": "森林守护者",
+          "type": "boss",
+          "recommendedLevel": 10,
+          "enemies": [
+            { "monsterId": "elf_001", "level": 10, "boosted": true }
+          ],
+          "drops": {
+            "cards": ["elf_001"],
+            "materials": ["boss_material", "nature_material"],
+            "gold": 500
+          },
+          "unlocks": "chapter_2"
+        }
+      ]
+    },
+    {
+      "id": "chapter_2",
+      "name": "火焰山脉",
+      "levels": [
+        {
+          "id": "2-1",
+          "name": "火焰入口",
+          "type": "normal",
+          "recommendedLevel": 15,
+          "enemies": [
+            { "monsterId": "fire_monster_001", "level": 15 }
+          ],
+          "drops": {
+            "cards": ["fire_monster_001"],
+            "materials": ["fire_material"],
+            "gold": 200
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "trees": {
+    "blue_dragon_tree": {
+      "stages": [
+        {
+          "stage": 1,
+          "minLevel": 1,
+          "maxLevel": 30,
+          "monsterId": "dragon_001"
+        },
+        {
+          "stage": 2,
+          "minLevel": 31,
+          "maxLevel": 60,
+          "branches": [
+            {
+              "id": "light_path",
+              "name": "光属性强化",
+              "resultMonster": "dragon_blue_eyes_sr",
+              "requirements": {
+                "level": 30,
+                "materials": { "dragonScale": 5 },
+                "gold": 2000
+              }
+            },
+            {
+              "id": "water_path",
+              "name": "水属性转换",
+              "resultMonster": "dragon_blue_sea_sr",
+              "requirements": {
+                "level": 30,
+                "materials": { "dragonScale": 5, "waterEssence": 3 },
+                "gold": 2000
+              }
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "minLevel": 61,
+          "maxLevel": 99,
+          "branches": [
+            {
+              "id": "fire_king",
+              "name": "炎帝蓝龙",
+              "resultMonster": "dragon_fire_king_ssr",
+              "requirements": {
+                "level": 60,
+                "materials": { "legendSoul": 10, "fireEssence": 5 },
+                "gold": 10000
+              }
+            },
+            {
+              "id": "ice_king",
+              "name": "冰霜帝王",
+              "resultMonster": "dragon_ice_king_ssr",
+              "requirements": {
+                "level": 60,
+                "materials": { "legendSoul": 10, "iceEssence": 5 },
+                "gold": 10000
+              }
+            },
+            {
+              "id": "ultimate",
+              "name": "终极白龙",
+              "resultMonster": "dragon_ultimate_ssr",
+              "requirements": {
+                "level": 60,
+                "materials": { "legendSoul": 15 },
+                "gold": 15000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "evolvedMonsters": {
+    "dragon_blue_eyes_sr": {
+      "id": "dragon_blue_eyes_sr",
+      "name": "蓝眼白龙",
+      "attribute": "light",
+      "race": "dragon",
+      "rarity": "SR",
+      "baseAtk": 2500,
+      "baseDef": 2000,
+      "baseHp": 3500,
+      "skills": ["destruction_light", "dragon_shield", "light_aura"]
+    },
+    "dragon_fire_king_ssr": {
+      "id": "dragon_fire_king_ssr",
+      "name": "炎帝蓝龙",
+      "attribute": "fire",
+      "race": "dragon",
+      "rarity": "SSR",
+      "baseAtk": 3500,
+      "baseDef": 2800,
+      "baseHp": 5000,
+      "skills": ["destruction_light", "inferno_blast", "fire_aura"]
+    }
+  }
+}

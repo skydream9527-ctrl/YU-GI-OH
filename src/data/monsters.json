@@ -1,0 +1,74 @@
+[
+  {
+    "id": "dragon_001",
+    "name": "蓝眼幼龙",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1500,
+    "baseDef": 1200,
+    "baseHp": 2000,
+    "skills": ["fire_breath", "dragon_shield"],
+    "evolutionTree": "blue_dragon_tree"
+  },
+  {
+    "id": "dragon_002",
+    "name": "火焰幼龙",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1400,
+    "baseDef": 1000,
+    "baseHp": 1800,
+    "skills": ["fire_breath", "flame_armor"],
+    "evolutionTree": "fire_dragon_tree"
+  },
+  {
+    "id": "elf_001",
+    "name": "树人守卫",
+    "attribute": "earth",
+    "race": "elf",
+    "rarity": "R",
+    "baseAtk": 1000,
+    "baseDef": 1500,
+    "baseHp": 2500,
+    "skills": ["root_bind", "nature_heal"],
+    "evolutionTree": "tree_elf_tree"
+  },
+  {
+    "id": "shadow_001",
+    "name": "暗影精灵",
+    "attribute": "dark",
+    "race": "spirit",
+    "rarity": "R",
+    "baseAtk": 1200,
+    "baseDef": 800,
+    "baseHp": 1500,
+    "skills": ["shadow_strike", "dark_vision"],
+    "evolutionTree": "shadow_tree"
+  },
+  {
+    "id": "thunder_001",
+    "name": "雷鸟",
+    "attribute": "wind",
+    "race": "bird",
+    "rarity": "R",
+    "baseAtk": 1300,
+    "baseDef": 900,
+    "baseHp": 1600,
+    "skills": ["lightning_bolt", "wind_speed"],
+    "evolutionTree": "thunder_tree"
+  },
+  {
+    "id": "fire_monster_001",
+    "name": "炎魔",
+    "attribute": "fire",
+    "race": "demon",
+    "rarity": "N",
+    "baseAtk": 800,
+    "baseDef": 600,
+    "baseHp": 1000,
+    "skills": ["fire_ball"],
+    "evolutionTree": "fire_monster_tree"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "fire_breath",
+    "name": "龙之火焰",
+    "type": "attack",
+    "damageMultiplier": 2.0,
+    "energyCost": 2,
+    "description": "造成200%攻击力伤害，火属性敌人额外50%"
+  },
+  {
+    "id": "dragon_shield",
+    "name": "龙之护盾",
+    "type": "defense",
+    "effect": { "defBoost": 0.3, "duration": 3 },
+    "energyCost": 1,
+    "description": "提升30%防御力，持续3回合"
+  },
+  {
+    "id": "flame_armor",
+    "name": "火焰铠甲",
+    "type": "defense",
+    "effect": { "defBoost": 0.2, "fireDamage": 100 },
+    "energyCost": 2,
+    "description": "提升20%防御力，攻击者受到100火焰伤害"
+  },
+  {
+    "id": "root_bind",
+    "name": "根须束缚",
+    "type": "control",
+    "effect": { "stunDuration": 2 },
+    "energyCost": 2,
+    "description": "束缚敌方2回合，无法行动"
+  },
+  {
+    "id": "nature_heal",
+    "name": "自然治愈",
+    "type": "heal",
+    "effect": { "healPercent": 0.25 },
+    "energyCost": 2,
+    "description": "恢复25%生命值"
+  },
+  {
+    "id": "shadow_strike",
+    "name": "暗影突袭",
+    "type": "attack",
+    "damageMultiplier": 1.5,
+    "effect": { "ignoreDef": true },
+    "energyCost": 3,
+    "description": "造成150%攻击力伤害，无视防御"
+  },
+  {
+    "id": "lightning_bolt",
+    "name": "闪电突袭",
+    "type": "attack",
+    "damageMultiplier": 1.8,
+    "energyCost": 2,
+    "description": "造成180%攻击力伤害，速度快"
+  },
+  {
+    "id": "fire_ball",
+    "name": "火球术",
+    "type": "attack",
+    "damageMultiplier": 1.2,
+    "energyCost": 1,
+    "description": "造成120%攻击力伤害"
+  }
+]
