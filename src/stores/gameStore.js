@@ -2,6 +2,9 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { saveGame, loadGame } from '@/utils/storage.js'
 
+const MAX_TEAM_SIZE = 4
+const MAX_LEVEL = 100
+
 export const useGameStore = defineStore('game', () => {
   const player = ref({
     name: '龙之使者',
@@ -65,7 +68,7 @@ export const useGameStore = defineStore('game', () => {
   }
 
   function addToTeam(cardId) {
-    if (team.value.length < 4 && !team.value.some(c => c.id === cardId)) {
+    if (team.value.length < MAX_TEAM_SIZE && !team.value.some(c => c.id === cardId)) {
       const card = cards.value.find(c => c.id === cardId)
       if (card) {
         team.value.push(card)
@@ -98,15 +101,15 @@ export const useGameStore = defineStore('game', () => {
 
   function addExp(amount) {
     player.value.exp += amount
-    const expNeeded = player.value.level * 100
-    while (player.value.exp >= expNeeded && player.value.level < 100) {
-      player.value.exp -= expNeeded
+    while (player.value.exp >= player.value.level * 100 && player.value.level < MAX_LEVEL) {
+      player.value.exp -= player.value.level * 100
       player.value.level++
     }
     saveGameData()
   }
 
   function updatePity(type, rarity) {
+    if (!pity.value[type]) return
     pity.value[type].count++
     if (rarity === pity.value[type].guaranteed || 
         rarity === 'SR' || rarity === 'SSR') {
