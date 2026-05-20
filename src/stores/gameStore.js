@@ -6,6 +6,7 @@ export const useGameStore = defineStore('game', () => {
   const player = ref({
     name: '龙之使者',
     level: 1,
+    exp: 0,
     gold: 1000,
     gems: 10
   })
@@ -17,7 +18,16 @@ export const useGameStore = defineStore('game', () => {
   const progress = ref({
     currentChapter: 1,
     completedLevels: [],
-    achievements: []
+    achievements: [],
+    highestEndlessFloor: 0,
+    totalBattles: 0,
+    totalWins: 0
+  })
+
+  const pity = ref({
+    normal: { count: 0, guaranteed: 'R' },
+    premium: { count: 0, guaranteed: 'SR' },
+    limited: { count: 0, guaranteed: 'SSR' }
   })
 
   const teamPower = computed(() => {
@@ -27,12 +37,13 @@ export const useGameStore = defineStore('game', () => {
   function initializeGame() {
     const saved = loadGame()
     if (saved) {
-      player.value = saved.player
-      cards.value = saved.cards
-      team.value = saved.team
-      materials.value = saved.materials
-      magicCards.value = saved.magicCards
-      progress.value = saved.progress
+      player.value = saved.player || player.value
+      cards.value = saved.cards || []
+      team.value = saved.team || []
+      materials.value = saved.materials || {}
+      magicCards.value = saved.magicCards || []
+      progress.value = saved.progress || progress.value
+      pity.value = saved.pity || pity.value
     }
   }
 
@@ -43,7 +54,8 @@ export const useGameStore = defineStore('game', () => {
       team: team.value,
       materials: materials.value,
       magicCards: magicCards.value,
-      progress: progress.value
+      progress: progress.value,
+      pity: pity.value
     })
   }
 
@@ -84,6 +96,25 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  function addExp(amount) {
+    player.value.exp += amount
+    const expNeeded = player.value.level * 100
+    while (player.value.exp >= expNeeded && player.value.level < 100) {
+      player.value.exp -= expNeeded
+      player.value.level++
+    }
+    saveGameData()
+  }
+
+  function updatePity(type, rarity) {
+    pity.value[type].count++
+    if (rarity === pity.value[type].guaranteed || 
+        rarity === 'SR' || rarity === 'SSR') {
+      pity.value[type].count = 0
+    }
+    saveGameData()
+  }
+
   return {
     player,
     cards,
@@ -91,6 +122,7 @@ export const useGameStore = defineStore('game', () => {
     materials,
     magicCards,
     progress,
+    pity,
     teamPower,
     initializeGame,
     saveGameData,
@@ -99,6 +131,8 @@ export const useGameStore = defineStore('game', () => {
     removeFromTeam,
     addMaterial,
     addGold,
-    completeLevel
+    completeLevel,
+    addExp,
+    updatePity
   }
 })
