@@ -27,12 +27,12 @@ export function applyDamage(attacker, defender, skill) {
   const finalMultiplier = multiplier + attributeBonus
 
   const damage = calculateDamage(attacker, defender, finalMultiplier)
-  defender.hp -= damage
+  const newHp = defender.hp - damage
 
   return {
     damage,
-    remainingHp: defender.hp,
-    isDefeated: defender.hp <= 0
+    defender: { ...defender, hp: newHp },
+    isDefeated: newHp <= 0
   }
 }
 
@@ -43,13 +43,21 @@ export function applySkill(actor, target, skill) {
 
     case 'heal':
       const healAmount = Math.floor(actor.maxHp * skill.effect.healPercent)
-      actor.hp = Math.min(actor.maxHp, actor.hp + healAmount)
-      return { healAmount, newHp: actor.hp }
+      const newHp = Math.min(actor.maxHp, actor.hp + healAmount)
+      return {
+        healAmount,
+        actor: { ...actor, hp: newHp }
+      }
 
     case 'defense':
-      actor.defBoost = skill.effect.defBoost
-      actor.boostDuration = skill.effect.duration
-      return { boosted: true }
+      return {
+        boosted: true,
+        actor: {
+          ...actor,
+          defBoost: skill.effect.defBoost,
+          boostDuration: skill.effect.duration
+        }
+      }
 
     default:
       return null

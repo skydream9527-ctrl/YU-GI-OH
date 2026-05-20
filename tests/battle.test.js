@@ -38,7 +38,10 @@ describe('Battle Utils', () => {
     const skill = { damageMultiplier: 1.5 }
     const result = applyDamage(attacker, defender, skill)
     expect(result.damage).toBeGreaterThan(0)
-    expect(result.remainingHp).toBe(2000 - result.damage)
+    expect(result.defender.hp).toBe(2000 - result.damage)
+    expect(result.isDefeated).toBe(result.defender.hp <= 0)
+    // Original defender should not be mutated
+    expect(defender.hp).toBe(2000)
   })
 
   it('should create battle monster with level scaling', () => {
@@ -64,15 +67,20 @@ describe('Battle Utils', () => {
     const skill = { type: 'heal', effect: { healPercent: 0.25 } }
     const result = applySkill(actor, null, skill)
     expect(result.healAmount).toBe(50)
-    expect(actor.hp).toBe(150)
+    expect(result.actor.hp).toBe(150)
+    // Original actor should not be mutated
+    expect(actor.hp).toBe(100)
   })
 
   it('should apply defense boost skill', () => {
-    const actor = {}
+    const actor = { def: 100 }
     const skill = { type: 'defense', effect: { defBoost: 0.3, duration: 3 } }
     const result = applySkill(actor, null, skill)
     expect(result.boosted).toBe(true)
-    expect(actor.defBoost).toBe(0.3)
-    expect(actor.boostDuration).toBe(3)
+    expect(result.actor.defBoost).toBe(0.3)
+    expect(result.actor.boostDuration).toBe(3)
+    // Original actor should not be mutated
+    expect(actor).not.toHaveProperty('defBoost')
+    expect(actor).not.toHaveProperty('boostDuration')
   })
 })

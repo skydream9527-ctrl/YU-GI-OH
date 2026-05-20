@@ -40,7 +40,6 @@ function selectLevel(level) {
 
 function startBattle(level) {
   // TODO: 跳转到战斗场景
-  console.log('开始战斗:', level)
   selectedLevel.value = null
 }
 
