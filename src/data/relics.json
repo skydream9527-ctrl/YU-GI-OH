@@ -1,0 +1,104 @@
+[
+  {
+    "id": "energy_crystal",
+    "name": "能量水晶",
+    "description": "战斗开始时获得1点能量",
+    "rarity": "common",
+    "effect": {
+      "type": "battle_start",
+      "energy": 1
+    }
+  },
+  {
+    "id": "healing_potion",
+    "name": "治疗药水",
+    "description": "每回合恢复5% HP",
+    "rarity": "common",
+    "effect": {
+      "type": "turn_start",
+      "healPercent": 0.05
+    }
+  },
+  {
+    "id": "gold_magnet",
+    "name": "金币磁铁",
+    "description": "击败怪兽获得额外50%金币",
+    "rarity": "common",
+    "effect": {
+      "type": "battle_end",
+      "goldBonus": 0.5
+    }
+  },
+  {
+    "id": "attribute_amplifier",
+    "name": "属性增幅器",
+    "description": "属性克制伤害额外+20%",
+    "rarity": "rare",
+    "effect": {
+      "type": "attribute_bonus",
+      "bonus": 0.2
+    }
+  },
+  {
+    "id": "energy_capacitor",
+    "name": "能量电容器",
+    "description": "能量上限+2",
+    "rarity": "rare",
+    "effect": {
+      "type": "energy_cap",
+      "bonus": 2
+    }
+  },
+  {
+    "id": "revival_charm",
+    "name": "复活护符",
+    "description": "怪兽死亡时30%概率复活（每局1次）",
+    "rarity": "epic",
+    "effect": {
+      "type": "revival",
+      "chance": 0.3,
+      "usesPerRun": 1
+    }
+  },
+  {
+    "id": "critical_lens",
+    "name": "暴击透镜",
+    "description": "暴击率+15%",
+    "rarity": "rare",
+    "effect": {
+      "type": "critical",
+      "bonus": 0.15
+    }
+  },
+  {
+    "id": "defense_shield",
+    "name": "防御护盾",
+    "description": "受到伤害减少10%",
+    "rarity": "common",
+    "effect": {
+      "type": "damage_reduction",
+      "reduction": 0.1
+    }
+  },
+  {
+    "id": "exp_book",
+    "name": "经验书",
+    "description": "战斗获得经验+30%",
+    "rarity": "common",
+    "effect": {
+      "type": "exp_bonus",
+      "bonus": 0.3
+    }
+  },
+  {
+    "id": "summon_stone_fragment",
+    "name": "召唤石碎片",
+    "description": "探索结束时获得1个召唤石碎片",
+    "rarity": "rare",
+    "effect": {
+      "type": "run_end",
+      "material": "summonStoneFragment",
+      "amount": 1
+    }
+  }
+]
