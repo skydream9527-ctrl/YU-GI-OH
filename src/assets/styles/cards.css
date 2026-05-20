@@ -5,6 +5,7 @@
   padding: 10px;
   transition: transform 0.2s;
   cursor: pointer;
+  position: relative;
 }
 
 .card-container:hover {

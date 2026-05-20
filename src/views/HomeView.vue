@@ -49,7 +49,6 @@ onMounted(() => {
 
 function showCardDetail(card) {
   // TODO: 显示卡牌详情弹窗
-  console.log('卡牌详情:', card)
 }
 </script>
 

@@ -36,42 +36,46 @@ const props = defineProps({
 
 defineEmits(['click'])
 
+// Translation constants
+const ATTRIBUTE_TRANSLATIONS = {
+  light: '光',
+  dark: '暗',
+  fire: '火',
+  water: '水',
+  earth: '地',
+  wind: '风'
+}
+
+const RACE_TRANSLATIONS = {
+  dragon: '龙族',
+  elf: '精灵族',
+  spirit: '灵魂族',
+  bird: '鸟族',
+  demon: '恶魔族'
+}
+
+const RACE_ICONS = {
+  dragon: '🐉',
+  elf: '🌿',
+  spirit: '👻',
+  bird: '⚡',
+  demon: '🔥'
+}
+
 const cardRarityClass = computed(() => {
   return `card-${props.card.rarity.toLowerCase()}`
 })
 
 const attributeText = computed(() => {
-  const attrs = {
-    light: '光',
-    dark: '暗',
-    fire: '火',
-    water: '水',
-    earth: '地',
-    wind: '风'
-  }
-  return attrs[props.card.attribute] || props.card.attribute
+  return ATTRIBUTE_TRANSLATIONS[props.card.attribute] || props.card.attribute
 })
 
 const raceText = computed(() => {
-  const races = {
-    dragon: '龙族',
-    elf: '精灵族',
-    spirit: '灵魂族',
-    bird: '鸟族',
-    demon: '恶魔族'
-  }
-  return races[props.card.race] || props.card.race
+  return RACE_TRANSLATIONS[props.card.race] || props.card.race
 })
 
 const icon = computed(() => {
-  const icons = {
-    dragon: '🐉',
-    elf: '🌿',
-    spirit: '👻',
-    bird: '⚡',
-    demon: '🔥'
-  }
-  return icons[props.card.race] || '⭐'
+  return RACE_ICONS[props.card.race] || '⭐'
 })
 </script>
 
