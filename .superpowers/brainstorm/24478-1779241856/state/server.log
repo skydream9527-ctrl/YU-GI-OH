@@ -2,3 +2,4 @@
 {"type":"screen-added","file":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/24478-1779241856/content/ui-structure.html"}
 {"source":"user-event","type":"click","text":"冒险\n      \n        章节式关卡选择、普通/精英/Boss/特殊关卡","choice":"adventure","id":null,"timestamp":1779242961417}
 {"source":"user-event","type":"click","text":"首页\n      \n        显示玩家信息、当前队伍、主要功能入口\n        四大功能：冒险、卡牌、召唤、设置","choice":"home","id":null,"timestamp":1779242964141}
+{"type":"server-stopped","reason":"idle timeout"}
