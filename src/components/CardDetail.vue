@@ -73,7 +73,10 @@ import { computed } from 'vue'
 import { useGameStore } from '@/stores/gameStore.js'
 
 const props = defineProps({
-  card: Object
+  card: {
+    type: Object,
+    required: true
+  }
 })
 
 const emit = defineEmits(['close', 'evolve'])

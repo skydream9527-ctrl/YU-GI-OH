@@ -71,7 +71,6 @@ function selectCard(card) {
 
 function handleEvolve(card) {
   // TODO: 跳转到进化页面或显示进化选项
-  console.log('进化:', card)
   selectedCard.value = null
 }
 
