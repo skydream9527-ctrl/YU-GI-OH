@@ -63,5 +63,38 @@
     "damageMultiplier": 1.2,
     "energyCost": 1,
     "description": "造成120%攻击力伤害"
+  },
+  {
+    "id": "power_blessing",
+    "name": "力量祝福",
+    "type": "buff",
+    "effect": { "atkBoost": 0.5, "duration": 2 },
+    "energyCost": 2,
+    "description": "提升50%攻击力，持续2回合"
+  },
+  {
+    "id": "weakness",
+    "name": "虚弱",
+    "type": "debuff",
+    "effect": { "atkReduction": 0.3, "duration": 2 },
+    "energyCost": 2,
+    "description": "降低敌方30%攻击力，持续2回合"
+  },
+  {
+    "id": "energy_drain",
+    "name": "能量吸取",
+    "type": "attack",
+    "damageMultiplier": 1.0,
+    "effect": { "energySteal": 1 },
+    "energyCost": 2,
+    "description": "造成100%攻击力伤害，窃取1点能量"
+  },
+  {
+    "id": "group_heal",
+    "name": "群体治愈",
+    "type": "heal",
+    "effect": { "healPercent": 0.15, "targetAll": true },
+    "energyCost": 3,
+    "description": "恢复全体15%生命值"
   }
 ]
