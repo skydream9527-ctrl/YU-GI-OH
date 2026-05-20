@@ -1,0 +1,47 @@
+.card-container {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  padding: 10px;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.card-container:hover {
+  transform: scale(1.05);
+}
+
+.card-ssr {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+
+.card-sr {
+  background: linear-gradient(135deg, #9932cc, #8e44ad);
+  border: 2px solid #9932cc;
+}
+
+.card-r {
+  background: linear-gradient(135deg, #4169e1, #00bfff);
+  border: 2px solid #4169e1;
+}
+
+.card-n {
+  background: linear-gradient(135deg, #888, #666);
+  border: 1px solid #888;
+}
+
+.card-image {
+  text-align: center;
+  padding: 15px;
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 5px;
+  margin-top: 10px;
+}
