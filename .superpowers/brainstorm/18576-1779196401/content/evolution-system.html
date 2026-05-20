@@ -1,0 +1,145 @@
+<h2>进化系统设计</h2>
+<p class="subtitle">等级进化 + 进化树分支系统</p>
+
+<div class="section">
+  <h3>进化触发机制</h3>
+  <div class="options">
+    <div class="option" data-choice="auto" onclick="toggleSelect(this)">
+      <div class="letter">自动进化</div>
+      <div class="content">
+        <h4>等级达到阈值自动触发</h4>
+        <p>怪兽升级到特定等级（如Lv.30、Lv.60）时自动进化提示，玩家可选择进化路线</p>
+        <p class="label">特点：稳定成长、减少操作</p>
+      </div>
+    </div>
+    <div class="option" data-choice="manual" onclick="toggleSelect(this)">
+      <div class="letter">手动进化</div>
+      <div class="content">
+        <h4>玩家主动选择进化时机</h4>
+        <p>等级达到阈值后，玩家可随时点击进化按钮，消耗素材触发进化</p>
+        <p class="label">特点：灵活控制、增加策略</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>进化树示例：蓝眼白龙</h3>
+  <div class="mockup">
+    <div class="mockup-header">三阶段进化路线（玩家选择分支）</div>
+    <div class="mockup-body" style="padding: 20px; background: #f8f9fa;">
+      <div style="display: flex; flex-direction: column; gap: 20px; align-items: center;">
+
+        <!-- 第一阶段 -->
+        <div style="display: flex; gap: 30px; align-items: center;">
+          <div style="text-align: center;">
+            <div style="width: 120px; height: 140px; background: linear-gradient(135deg, #4169e1, #00bfff); border-radius: 12px; padding: 15px; color: white;">
+              <div style="font-size: 40px;">🐉</div>
+              <div style="font-weight: bold; margin-top: 8px;">蓝眼幼龙</div>
+              <div style="font-size: 12px;">Lv.1-30</div>
+              <div style="font-size: 10px; margin-top: 5px;">R级</div>
+            </div>
+          </div>
+          <div style="color: #999; font-size: 24px;">→</div>
+        </div>
+
+        <!-- 第二阶段 -->
+        <div style="display: flex; gap: 30px; align-items: center; justify-content: center;">
+          <div style="color: #999; font-size: 24px;">↓</div>
+        </div>
+        <div style="text-align: center; color: #666; font-size: 14px; margin-bottom: 10px;">
+          Lv.30 进化选择（消耗：龙之鳞片 ×5）
+        </div>
+
+        <div style="display: flex; gap: 50px; justify-content: center;">
+          <!-- 分支1 -->
+          <div style="text-align: center;">
+            <div style="width: 120px; height: 140px; background: linear-gradient(135deg, #ffd700, #ffec8b); border-radius: 12px; padding: 15px; color: #333; border: 2px solid #ffd700;">
+              <div style="font-size: 40px;">⚡</div>
+              <div style="font-weight: bold; margin-top: 8px;">蓝眼白龙</div>
+              <div style="font-size: 12px;">Lv.31-60</div>
+              <div style="font-size: 10px; margin-top: 5px;">SR级 | 光属性强化</div>
+            </div>
+            <div style="margin-top: 8px; font-size: 12px; color: #666;">攻击力路线</div>
+          </div>
+
+          <!-- 分支2 -->
+          <div style="text-align: center;">
+            <div style="width: 120px; height: 140px; background: linear-gradient(135deg, #1e90ff, #00bfff); border-radius: 12px; padding: 15px; color: white; border: 2px solid #00bfff;">
+              <div style="font-size: 40px;">🌀</div>
+              <div style="font-weight: bold; margin-top: 8px;">深海蓝龙</div>
+              <div style="font-size: 12px;">Lv.31-60</div>
+              <div style="font-size: 10px; margin-top: 5px;">SR级 | 水属性</div>
+            </div>
+            <div style="margin-top: 8px; font-size: 12px; color: #666;">防御力路线</div>
+          </div>
+        </div>
+
+        <!-- 第三阶段 -->
+        <div style="margin-top: 20px; text-align: center; color: #666; font-size: 14px;">
+          Lv.60 最终进化（消耗：传说之魂 ×10 + 属性精华）
+        </div>
+
+        <div style="display: flex; gap: 50px; justify-content: center; margin-top: 15px;">
+          <!-- 最终形态1 -->
+          <div style="text-align: center;">
+            <div style="width: 140px; height: 160px; background: linear-gradient(135deg, #ffd700, #ff8c00); border-radius: 12px; padding: 15px; color: #333; border: 3px solid #ffd700; box-shadow: 0 0 10px rgba(255,215,0,0.5);">
+              <div style="font-size: 48px;">🔥</div>
+              <div style="font-weight: bold; margin-top: 8px; font-size: 16px;">炎帝蓝龙</div>
+              <div style="font-size: 12px;">Lv.61-99</div>
+              <div style="font-size: 10px; margin-top: 5px; color: #ff6b6b;">SSR级 | 火属性</div>
+              <div style="font-size: 10px; margin-top: 3px;">ATK: 3500</div>
+            </div>
+          </div>
+
+          <!-- 最终形态2 -->
+          <div style="text-align: center;">
+            <div style="width: 140px; height: 160px; background: linear-gradient(135deg, #00bfff, #87ceeb); border-radius: 12px; padding: 15px; color: white; border: 3px solid #00bfff; box-shadow: 0 0 10px rgba(0,191,255,0.5);">
+              <div style="font-size: 48px;">❄️</div>
+              <div style="font-weight: bold; margin-top: 8px; font-size: 16px;">冰霜帝王</div>
+              <div style="font-size: 12px;">Lv.61-99</div>
+              <div style="font-size: 10px; margin-top: 5px; color: #4ecdc4;">SSR级 | 冰属性</div>
+              <div style="font-size: 10px; margin-top: 3px;">DEF: 3500</div>
+            </div>
+          </div>
+
+          <!-- 最终形态3 -->
+          <div style="text-align: center;">
+            <div style="width: 140px; height: 160px; background: linear-gradient(135deg, #9932cc, #da70d6); border-radius: 12px; padding: 15px; color: white; border: 3px solid #9932cc; box-shadow: 0 0 10px rgba(153,50,204,0.5);">
+              <div style="font-size: 48px;">⚡</div>
+              <div style="font-weight: bold; margin-top: 8px; font-size: 16px;">终极白龙</div>
+              <div style="font-size: 12px;">Lv.61-99</div>
+              <div style="font-size: 10px; margin-top: 5px; color: #ffd700;">SSR级 | 光属性</div>
+              <div style="font-size: 10px; margin-top: 3px;">均衡型</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>进化规则设计</h3>
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>进化增益</h4>
+      <ul>
+        <li>数值提升30-50%</li>
+        <li>稀有度提升（R→SR→SSR）</li>
+        <li>解锁新技能/被动</li>
+        <li>外观变化（更华丽）</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>进化消耗</h4>
+      <ul>
+        <li>等级达到阈值</li>
+        <li>特定素材道具</li>
+        <li>金币消耗</li>
+        <li>进化石（稀有进化需要）</li>
+      </ul>
+    </div>
+  </div>
+</div>

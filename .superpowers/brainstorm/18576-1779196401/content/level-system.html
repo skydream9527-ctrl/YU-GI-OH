@@ -1,0 +1,183 @@
+<h2>关卡系统设计</h2>
+<p class="subtitle">单人冒险模式 - 区域解锁与关卡推进</p>
+
+<div class="section">
+  <h3>关卡结构设计</h3>
+  <div class="options">
+    <div class="option" data-choice="linear" onclick="toggleSelect(this)">
+      <div class="letter">线性关卡</div>
+      <div class="content">
+        <h4>章节式推进</h4>
+        <p>玩家按顺序通关章节，每章5-10个关卡，通关后解锁下一章</p>
+        <p class="label">特点：简单清晰、引导性强</p>
+      </div>
+    </div>
+    <div class="option" data-choice="branch" onclick="toggleSelect(this)">
+      <div class="letter">分支关卡</div>
+      <div class="content">
+        <h4>多路线选择</h4>
+        <p>每个区域有多个关卡分支，玩家选择不同路线获取不同类型怪兽</p>
+        <p class="label">特点：策略选择、收集多样性</p>
+      </div>
+    </div>
+    <div class="option" data-choice="free" onclick="toggleSelect(this)">
+      <div class="letter">自由探索</div>
+      <div class="content">
+        <h4>区域式探索</h4>
+        <p>解锁区域后自由挑战任意关卡，关卡有推荐等级但不强制</p>
+        <p class="label">特点：自由度高、适合养成</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>关卡类型</h3>
+  <div class="cards">
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #27ae60, #2ecc71); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 48px;">🗡️</div>
+        <div style="font-weight: bold; margin-top: 10px;">普通关卡</div>
+      </div>
+      <div class="card-body">
+        <p>基础战斗关卡</p>
+        <ul style="font-size: 12px; color: #666;">
+          <li>掉落：普通卡牌(N)、基础素材</li>
+          <li>难度：低-中</li>
+          <li>推荐等级：与关卡等级匹配</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #3498db, #5dade2); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 48px;">💎</div>
+        <div style="font-weight: bold; margin-top: 10px;">精英关卡</div>
+      </div>
+      <div class="card-body">
+        <p>高难度挑战</p>
+        <ul style="font-size: 12px; color: #666;">
+          <li>掉落：稀有卡牌(R)、稀有素材</li>
+          <li>难度：中-高</li>
+          <li>每日挑战次数限制</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #e74c3c, #c0392b); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 48px;">👑</div>
+        <div style="font-weight: bold; margin-top: 10px;">Boss关卡</div>
+      </div>
+      <div class="card-body">
+        <p>章节Boss战</p>
+        <ul style="font-size: 12px; color: #666;">
+          <li>掉落：史诗卡牌(SR)、核心素材</li>
+          <li>难度：高</li>
+          <li>通关后解锁新区域</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #9b59b6, #8e44ad); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 48px;">✨</div>
+        <div style="font-weight: bold; margin-top: 10px;">特殊关卡</div>
+      </div>
+      <div class="card-body">
+        <p>限时/活动关卡</p>
+        <ul style="font-size: 12px; color: #666;">
+          <li>掉落：传说卡牌(SSR)、稀有素材</li>
+          <li>难度：极高</li>
+          <li>限时开放，高收益</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>关卡界面示例</h3>
+  <div class="mockup">
+    <div class="mockup-header">关卡选择界面（区域：火焰山脉）</div>
+    <div class="mockup-body" style="padding: 20px; background: #f5f5f5;">
+      <div style="display: flex; gap: 20px;">
+        <!-- 左侧：关卡列表 -->
+        <div style="flex: 1;">
+          <div style="font-weight: bold; margin-bottom: 15px; font-size: 16px;">🔥 火焰山脉 - 第3章</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="padding: 12px; background: linear-gradient(135deg, #27ae60, #2ecc71); border-radius: 8px; color: white; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-weight: bold;">3-1 火焰入口</div>
+                <div style="font-size: 12px;">✅ 已通关</div>
+              </div>
+              <div style="font-size: 12px;">推荐 Lv.25</div>
+            </div>
+            <div style="padding: 12px; background: linear-gradient(135deg, #27ae60, #2ecc71); border-radius: 8px; color: white; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-weight: bold;">3-2 熔岩通道</div>
+                <div style="font-size: 12px;">✅ 已通关</div>
+              </div>
+              <div style="font-size: 12px;">推荐 Lv.28</div>
+            </div>
+            <div style="padding: 12px; background: linear-gradient(135deg, #3498db, #5dade2); border-radius: 8px; color: white; display: flex; justify-content: space-between; align-items: center; border: 2px solid #ffd700;">
+              <div>
+                <div style="font-weight: bold;">3-3 炎魔守卫（精英）</div>
+                <div style="font-size: 12px;">⏳ 可挑战 (剩余2次)</div>
+              </div>
+              <div style="font-size: 12px;">推荐 Lv.32</div>
+            </div>
+            <div style="padding: 12px; background: #ddd; border-radius: 8px; color: #666; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-weight: bold;">3-4 火焰神殿</div>
+                <div style="font-size: 12px;">🔒 未解锁</div>
+              </div>
+              <div style="font-size: 12px;">需通关 3-3</div>
+            </div>
+            <div style="padding: 12px; background: #ddd; border-radius: 8px; color: #666; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-weight: bold;">3-5 炎龙之王（Boss）</div>
+                <div style="font-size: 12px;">🔒 未解锁</div>
+              </div>
+              <div style="font-size: 12px;">推荐 Lv.40</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：关卡详情 -->
+        <div style="flex: 1; background: white; padding: 15px; border-radius: 8px;">
+          <div style="font-weight: bold; margin-bottom: 10px;">关卡信息</div>
+          <div style="padding: 10px; background: #f9f9f9; border-radius: 5px; margin-bottom: 10px;">
+            <div style="font-weight: bold; color: #3498db;">3-3 炎魔守卫</div>
+            <div style="font-size: 12px; color: #666; margin-top: 5px;">类型：精英关卡</div>
+            <div style="font-size: 12px; color: #666;">敌人：火属性怪兽 3只</div>
+          </div>
+
+          <div style="margin-top: 15px;">
+            <div style="font-weight: bold; margin-bottom: 8px;">可能掉落</div>
+            <div style="display: flex; gap: 10px;">
+              <div style="text-align: center;">
+                <div style="width: 50px; height: 60px; background: #4169e1; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">🔥</div>
+                <div style="font-size: 10px; margin-top: 3px;">火焰兽 R</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="width: 50px; height: 60px; background: #27ae60; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px;">鳞片</div>
+                <div style="font-size: 10px; margin-top: 3px;">龙鳞 ×3</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="width: 50px; height: 60px; background: #f1c40f; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 12px;">500</div>
+                <div style="font-size: 10px; margin-top: 3px;">金币</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+            <button class="mock-button" style="width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+              开始挑战
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

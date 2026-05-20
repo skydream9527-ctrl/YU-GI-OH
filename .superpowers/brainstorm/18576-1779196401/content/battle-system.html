@@ -1,0 +1,163 @@
+<h2>战斗系统设计</h2>
+<p class="subtitle">简化卡牌策略对战 - 保留游戏王策略感，降低复杂度</p>
+
+<div class="section">
+  <h3>战斗模式选择</h3>
+  <div class="options">
+    <div class="option" data-choice="simple" onclick="toggleSelect(this)">
+      <div class="letter">简化对战</div>
+      <div class="content">
+        <h4>回合制 + 技能选择</h4>
+        <p>玩家每回合选择怪兽技能或切换怪兽，自动计算伤害</p>
+        <p class="label">特点：易上手、策略适中、适合养成玩家</p>
+      </div>
+    </div>
+    <div class="option" data-choice="card" onclick="toggleSelect(this)">
+      <div class="letter">卡牌对战</div>
+      <div class="content">
+        <h4>魔法卡 + 怪兽卡组合</h4>
+        <p>类似游戏王简化版，每回合可召唤怪兽或使用魔法卡</p>
+        <p class="label">特点：策略深度高、需设计魔法卡系统</p>
+      </div>
+    </div>
+    <div class="option" data-choice="hybrid" onclick="toggleSelect(this)">
+      <div class="letter">混合模式</div>
+      <div class="content">
+        <h4>怪兽技能 + 魔法卡</h4>
+        <p>基础是怪兽回合制战斗，可额外使用魔法卡辅助</p>
+        <p class="label">特点：平衡复杂度与策略性</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>战斗界面示例（简化对战）</h3>
+  <div class="mockup">
+    <div class="mockup-header">战斗场景 - 3-3 炎魔守卫</div>
+    <div class="mockup-body" style="padding: 20px; background: linear-gradient(135deg, #2c3e50, #34495e);">
+      <div style="color: white;">
+
+        <!-- 顶部：回合信息 -->
+        <div style="text-align: center; margin-bottom: 15px;">
+          <div style="font-size: 14px; opacity: 0.8;">回合 3 / 10</div>
+          <div style="margin-top: 5px; font-size: 12px; color: #ffd700;">你的回合</div>
+        </div>
+
+        <!-- 敌方区域 -->
+        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+          <div style="font-size: 12px; margin-bottom: 10px; color: #e74c3c;">🔥 敌方炎魔守卫</div>
+          <div style="display: flex; gap: 15px; align-items: center;">
+            <div style="width: 80px; height: 100px; background: linear-gradient(135deg, #e74c3c, #c0392b); border-radius: 8px; padding: 10px; text-align: center;">
+              <div style="font-size: 32px;">🔥</div>
+              <div style="font-size: 10px; margin-top: 5px;">炎魔守卫</div>
+            </div>
+            <div style="flex: 1;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <div style="font-size: 12px;">HP: <span style="color: #e74c3c;">4500 / 6000</span></div>
+                <div style="font-size: 12px;">ATK: <span style="color: #ff6b6b;">2800</span></div>
+              </div>
+              <div style="background: #333; height: 8px; border-radius: 4px; overflow: hidden;">
+                <div style="background: #e74c3c; width: 75%; height: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 战斗效果提示 -->
+        <div style="text-align: center; padding: 10px; background: rgba(255,215,0,0.2); border-radius: 5px; margin-bottom: 15px; font-size: 12px; color: #ffd700;">
+          ⚡ 蓝眼白龙使用了「毁灭之光」！造成 2500 伤害！
+        </div>
+
+        <!-- 我方怪兽区域 -->
+        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+          <div style="font-size: 12px; margin-bottom: 10px; color: #3498db;">💙 我方当前怪兽</div>
+          <div style="display: flex; gap: 15px; align-items: center;">
+            <div style="width: 80px; height: 100px; background: linear-gradient(135deg, #3498db, #5dade2); border-radius: 8px; padding: 10px; text-align: center; border: 2px solid #ffd700;">
+              <div style="font-size: 32px;">🐉</div>
+              <div style="font-size: 10px; margin-top: 5px;">蓝眼白龙</div>
+              <div style="font-size: 8px; color: #ffd700;">Lv.50</div>
+            </div>
+            <div style="flex: 1;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <div style="font-size: 12px;">HP: <span style="color: #4ecdc4;">4200 / 4500</span></div>
+                <div style="font-size: 12px;">ATK: <span style="color: #ff6b6b;">3000</span></div>
+              </div>
+              <div style="background: #333; height: 8px; border-radius: 4px; overflow: hidden;">
+                <div style="background: #27ae60; width: 93%; height: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 技能选择 -->
+        <div style="margin-top: 15px;">
+          <div style="font-size: 12px; margin-bottom: 10px;">选择技能：</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <button style="padding: 10px; background: #e74c3c; border: none; border-radius: 5px; color: white; cursor: pointer; text-align: left;">
+              <div style="font-weight: bold;">毁灭之光</div>
+              <div style="font-size: 10px; opacity: 0.8;">250% ATK伤害</div>
+            </button>
+            <button style="padding: 10px; background: #27ae60; border: none; border-radius: 5px; color: white; cursor: pointer; text-align: left;">
+              <div style="font-weight: bold;">龙之护盾</div>
+              <div style="font-size: 10px; opacity: 0.8;">+30% DEF 3回合</div>
+            </button>
+            <button style="padding: 10px; background: #3498db; border: none; border-radius: 5px; color: white; cursor: pointer; text-align: left;">
+              <div style="font-weight: bold;">普通攻击</div>
+              <div style="font-size: 10px; opacity: 0.8;">100% ATK伤害</div>
+            </button>
+            <button style="padding: 10px; background: #666; border: none; border-radius: 5px; color: white; cursor: pointer; text-align: left;">
+              <div style="font-weight: bold;">切换怪兽</div>
+              <div style="font-size: 10px; opacity: 0.8;">更换出战怪兽</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 底部：后备怪兽 -->
+        <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2);">
+          <div style="font-size: 12px; margin-bottom: 8px;">后备怪兽：</div>
+          <div style="display: flex; gap: 8px;">
+            <div style="width: 50px; height: 65px; background: linear-gradient(135deg, #27ae60, #2ecc71); border-radius: 5px; padding: 5px; text-align: center; font-size: 20px;">
+              🌿
+              <div style="font-size: 8px;">树人</div>
+            </div>
+            <div style="width: 50px; height: 65px; background: linear-gradient(135deg, #9b59b6, #8e44ad); border-radius: 5px; padding: 5px; text-align: center; font-size: 20px;">
+              👻
+              <div style="font-size: 8px;">暗影</div>
+            </div>
+            <div style="width: 50px; height: 65px; background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 5px; padding: 5px; text-align: center; font-size: 20px;">
+              ⚡
+              <div style="font-size: 8px;">雷鸟</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>战斗规则要点</h3>
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>核心机制</h4>
+      <ul>
+        <li><strong>回合制</strong> - 玩家与敌方交替行动</li>
+        <li><strong>技能选择</strong> - 每回合选择一个技能或切换怪兽</li>
+        <li><strong>怪兽切换</strong> - 可随时切换后备怪兽</li>
+        <li><strong>属性克制</strong> - 克制属性伤害+50%</li>
+        <li><strong>能量系统</strong> - 强力技能消耗能量</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>战斗目标</h4>
+      <ul>
+        <li><strong>胜利条件</strong> - 击败所有敌方怪兽</li>
+        <li><strong>失败条件</strong> - 所有怪兽HP归零</li>
+        <li><strong>回合限制</strong> - 10回合内结束战斗</li>
+        <li><strong>奖励机制</strong> - 剩余HP越多奖励越好</li>
+      </ul>
+    </div>
+  </div>
+</div>

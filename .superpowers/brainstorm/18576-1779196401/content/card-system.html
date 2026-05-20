@@ -1,0 +1,121 @@
+<h2>卡牌系统设计</h2>
+<p class="subtitle">属性、种族、稀有度分级和卡牌布局</p>
+
+<div class="section">
+  <h3>属性系统（游戏王经典）</h3>
+  <div class="cards">
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #ffd700, #ffec8b); padding: 20px; text-align: center;">
+        <div style="font-size: 48px;">☀️</div>
+        <div style="font-weight: bold; margin-top: 10px;">光属性</div>
+      </div>
+      <div class="card-body">
+        <p>圣洁、神圣力量</p>
+        <p class="label">克制：暗属性</p>
+      </div>
+    </div>
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #2c2c2c, #4a4a4a); padding: 20px; text-align: center;">
+        <div style="font-size: 48px;">🌙</div>
+        <div style="font-weight: bold; margin-top: 10px;">暗属性</div>
+      </div>
+      <div class="card-body">
+        <p>神秘、黑暗力量</p>
+        <p class="label">克制：光属性</p>
+      </div>
+    </div>
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #1e90ff, #87ceeb); padding: 20px; text-align: center;">
+        <div style="font-size: 48px;">🔥</div>
+        <div style="font-weight: bold; margin-top: 10px;">火属性</div>
+      </div>
+      <div class="card-body">
+        <p>燃烧、攻击力强</p>
+        <p class="label">克制：水属性</p>
+      </div>
+    </div>
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #4169e1, #00bfff); padding: 20px; text-align: center;">
+        <div style="font-size: 48px;">💧</div>
+        <div style="font-weight: bold; margin-top: 10px;">水属性</div>
+      </div>
+      <div class="card-body">
+        <p>流动、防御力强</p>
+        <p class="label">克制：火属性</p>
+      </div>
+    </div>
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #98fb98, #00fa9a); padding: 20px; text-align: center;">
+        <div style="font-size: 48px;">🌿</div>
+        <div style="font-weight: bold; margin-top: 10px;">地属性</div>
+      </div>
+      <div class="card-body">
+        <p>坚韧、生命力强</p>
+        <p class="label">克制：风属性</p>
+      </div>
+    </div>
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #e0ffff, #b0e0e6); padding: 20px; text-align: center;">
+        <div style="font-size: 48px;">💨</div>
+        <div style="font-weight: bold; margin-top: 10px;">风属性</div>
+      </div>
+      <div class="card-body">
+        <p>迅捷、速度优先</p>
+        <p class="label">克制：地属性</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>种族分类（部分示例）</h3>
+  <div class="options" data-multiselect>
+    <div class="option" data-choice="dragon" onclick="toggleSelect(this)">
+      <div class="letter">龙族</div>
+      <div class="content">
+        <p>高攻击力、火焰技能</p>
+      </div>
+    </div>
+    <div class="option" data-choice="warrior" onclick="toggleSelect(this)">
+      <div class="letter">战士族</div>
+      <div class="content">
+        <p>均衡数值、武器技能</p>
+      </div>
+    </div>
+    <div class="option" data-choice="mage" onclick="toggleSelect(this)">
+      <div class="letter">魔法师族</div>
+      <div class="content">
+        <p>魔法技能、控制能力</p>
+      </div>
+    </div>
+    <div class="option" data-choice="angel" onclick="toggleSelect(this)">
+      <div class="letter">天使族</div>
+      <div class="content">
+        <p>治愈、辅助技能</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>稀有度分级</h3>
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>分级设计</h4>
+      <ul>
+        <li><strong style="color: #888;">普通(N)</strong> - 基础数值，关卡大量掉落</li>
+        <li><strong style="color: #4169e1;">稀有(R)</strong> - 中等数值，关卡少量掉落</li>
+        <li><strong style="color: #9932cc;">史诗(SR)</strong> - 高数值，合成获取</li>
+        <li><strong style="color: #ffd700;">传说(SSR)</strong> - 极高数值，特殊活动/高级合成</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>设计原则</h4>
+      <ul>
+        <li>稀有度决定基础数值上限</li>
+        <li>低稀有度怪兽可通过进化提升</li>
+        <li>保持收集价值感</li>
+      </ul>
+    </div>
+  </div>
+</div>

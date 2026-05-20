@@ -1,0 +1,169 @@
+<h2>魔法卡系统设计</h2>
+<p class="subtitle">辅助型魔法卡 - 增加战斗策略深度</p>
+
+<div class="section">
+  <h3>魔法卡类型</h3>
+  <div class="cards">
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #27ae60, #2ecc71); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 40px;">🛡️</div>
+        <div style="font-weight: bold; margin-top: 10px; font-size: 14px;">防御魔法</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size: 12px;"><strong>护盾增强</strong></p>
+        <p style="font-size: 11px; color: #666;">提升全体怪兽防御力20%，持续2回合</p>
+        <p class="label">消耗：1能量</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #e74c3c, #c0392b); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 40px;">⚡</div>
+        <div style="font-weight: bold; margin-top: 10px; font-size: 14px;">攻击魔法</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size: 12px;"><strong>火焰冲击</strong></p>
+        <p style="font-size: 11px; color: #666;">对敌方造成500点固定伤害，火属性敌人额外300</p>
+        <p class="label">消耗：2能量</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #3498db, #5dade2); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 40px;">💚</div>
+        <div style="font-weight: bold; margin-top: 10px; font-size: 14px;">恢复魔法</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size: 12px;"><strong>治愈之光</strong></p>
+        <p style="font-size: 11px; color: #666;">恢复当前怪兽30% HP，光属性怪兽额外20%</p>
+        <p class="label">消耗：2能量</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #9b59b6, #8e44ad); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 40px;">✨</div>
+        <div style="font-weight: bold; margin-top: 10px; font-size: 14px;">增益魔法</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size: 12px;"><strong>力量祝福</strong></p>
+        <p style="font-size: 11px; color: #666;">下回合攻击力提升50%，暴击率+20%</p>
+        <p class="label">消耗：3能量</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #f39c12, #e67e22); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 40px;">🔥</div>
+        <div style="font-weight: bold; margin-top: 10px; font-size: 14px;">属性魔法</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size: 12px;"><strong>属性转换</strong></p>
+        <p style="font-size: 11px; color: #666;">改变当前怪兽属性3回合，获得新属性克制优势</p>
+        <p class="label">消耗：4能量</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleSelect(this)">
+      <div class="card-image" style="background: linear-gradient(135deg, #1abc9c, #16a085); padding: 20px; text-align: center; color: white;">
+        <div style="font-size: 40px;">🌀</div>
+        <div style="font-weight: bold; margin-top: 10px; font-size: 14px;">特殊魔法</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size: 12px;"><strong>召唤强化</strong></p>
+        <p style="font-size: 11px; color: #666;">后备怪兽立即入场并获得临时属性加成</p>
+        <p class="label">消耗：5能量</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>魔法卡获取方式</h3>
+  <div class="options" data-multiselect>
+    <div class="option" data-choice="drop" onclick="toggleSelect(this)">
+      <div class="letter">关卡掉落</div>
+      <div class="content">
+        <p>关卡通关后随机掉落魔法卡，稀有度随关卡难度提升</p>
+      </div>
+    </div>
+    <div class="option" data-choice="craft" onclick="toggleSelect(this)">
+      <div class="letter">合成制作</div>
+      <div class="content">
+        <p>使用素材卡在合成台制作特定魔法卡</p>
+      </div>
+    </div>
+    <div class="option" data-choice="reward" onclick="toggleSelect(this)">
+      <div class="letter">任务奖励</div>
+      <div class="content">
+        <p>完成特定成就或挑战获得专属魔法卡</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>战斗中的魔法卡使用界面</h3>
+  <div class="mockup">
+    <div class="mockup-header">战斗界面 - 魔法卡栏</div>
+    <div class="mockup-body" style="padding: 15px; background: #f5f5f5;">
+      <div style="margin-bottom: 10px; font-weight: bold;">可用魔法卡（点击使用）：</div>
+      <div style="display: flex; gap: 10px;">
+        <div style="width: 80px; height: 100px; background: linear-gradient(135deg, #27ae60, #2ecc71); border-radius: 8px; padding: 8px; text-align: center; color: white; cursor: pointer; border: 2px solid transparent;">
+          <div style="font-size: 24px;">🛡️</div>
+          <div style="font-size: 10px; margin-top: 5px; font-weight: bold;">护盾增强</div>
+          <div style="font-size: 9px; margin-top: 3px; background: rgba(0,0,0,0.2); padding: 2px 5px; border-radius: 3px;">能量: 1</div>
+        </div>
+        <div style="width: 80px; height: 100px; background: linear-gradient(135deg, #e74c3c, #c0392b); border-radius: 8px; padding: 8px; text-align: center; color: white; cursor: pointer; border: 2px solid transparent;">
+          <div style="font-size: 24px;">⚡</div>
+          <div style="font-size: 10px; margin-top: 5px; font-weight: bold;">火焰冲击</div>
+          <div style="font-size: 9px; margin-top: 3px; background: rgba(0,0,0,0.2); padding: 2px 5px; border-radius: 3px;">能量: 2</div>
+        </div>
+        <div style="width: 80px; height: 100px; background: linear-gradient(135deg, #3498db, #5dade2); border-radius: 8px; padding: 8px; text-align: center; color: white; cursor: pointer; border: 2px solid transparent;">
+          <div style="font-size: 24px;">💚</div>
+          <div style="font-size: 10px; margin-top: 5px; font-weight: bold;">治愈之光</div>
+          <div style="font-size: 9px; margin-top: 3px; background: rgba(0,0,0,0.2); padding: 2px 5px; border-radius: 3px;">能量: 2</div>
+        </div>
+        <div style="width: 80px; height: 100px; background: #ccc; border-radius: 8px; padding: 8px; text-align: center; color: #999; opacity: 0.5;">
+          <div style="font-size: 24px;">✨</div>
+          <div style="font-size: 10px; margin-top: 5px;">力量祝福</div>
+          <div style="font-size: 9px; margin-top: 3px;">能量不足</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 5px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 14px;">当前能量：<span style="color: #f39c12; font-weight: bold;">3 / 5</span></div>
+          <div style="font-size: 11px; color: #666;">每回合恢复 +1 能量</div>
+        </div>
+        <div style="margin-top: 8px; background: #eee; height: 6px; border-radius: 3px; overflow: hidden;">
+          <div style="background: linear-gradient(135deg, #f39c12, #e67e22); width: 60%; height: 100%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>能量系统设计</h3>
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>能量获取</h4>
+      <ul>
+        <li>每回合自动恢复 +1 能量</li>
+        <li>击败敌方怪兽获得 +2 能量</li>
+        <li>特定怪兽技能可恢复能量</li>
+        <li>能量上限：5-8（随等级提升）</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>能量消耗</h4>
+      <ul>
+        <li>基础魔法卡消耗 1-2 能量</li>
+        <li>强力魔法卡消耗 3-5 能量</li>
+        <li>终极魔法卡消耗 6+ 能量</li>
+        <li>能量不足时魔法卡不可用</li>
+      </ul>
+    </div>
+  </div>
+</div>

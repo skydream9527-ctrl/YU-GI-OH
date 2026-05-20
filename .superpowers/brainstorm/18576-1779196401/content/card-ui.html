@@ -1,0 +1,125 @@
+<h2>卡牌UI布局设计</h2>
+<p class="subtitle">怪兽卡牌的视觉呈现和信息展示</p>
+
+<div class="section">
+  <h3>卡牌布局方案对比</h3>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">方案A：游戏王经典布局</div>
+      <div class="mockup-body" style="background: linear-gradient(135deg, #2c3e50, #34495e); padding: 15px; border-radius: 8px; color: white;">
+        <div style="border: 3px solid #ffd700; border-radius: 10px; padding: 10px; background: rgba(0,0,0,0.3); width: 180px;">
+          <div style="text-align: center; font-size: 12px; color: #ffd700; margin-bottom: 5px;">⭐ SSR</div>
+          <div style="height: 80px; background: linear-gradient(135deg, #1e90ff, #00bfff); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+            🐉
+          </div>
+          <div style="background: rgba(0,0,0,0.5); padding: 8px; margin-top: 8px; border-radius: 3px;">
+            <div style="font-weight: bold; font-size: 14px; margin-bottom: 3px;">蓝眼白龙</div>
+            <div style="font-size: 10px; color: #87ceeb;">龙族 / 光属性</div>
+            <div style="font-size: 10px; margin-top: 5px;">Lv.50</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px;">
+            <div>ATK: <span style="color: #ff6b6b;">3000</span></div>
+            <div>DEF: <span style="color: #4ecdc4;">2500</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 10px; font-size: 12px; color: #666;">
+        优点：经典风格，信息完整<br>
+        缺点：需要较多空间
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">方案B：现代简洁布局</div>
+      <div class="mockup-body" style="background: linear-gradient(135deg, #2c3e50, #34495e); padding: 15px; border-radius: 8px; color: white;">
+        <div style="border-radius: 12px; padding: 12px; background: linear-gradient(135deg, #1e90ff, #00bfff); width: 180px; position: relative;">
+          <div style="position: absolute; top: 5px; right: 5px; background: #ffd700; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #333;">
+            S
+          </div>
+          <div style="text-align: center; font-size: 48px; margin-bottom: 8px;">
+            🐉
+          </div>
+          <div style="text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 5px;">
+            蓝眼白龙
+          </div>
+          <div style="display: flex; justify-content: space-around; font-size: 11px; margin-top: 8px;">
+            <div>⚔️ 3000</div>
+            <div>🛡️ 2500</div>
+          </div>
+          <div style="text-align: center; font-size: 10px; margin-top: 5px; opacity: 0.8;">
+            Lv.50 | 龙族
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 10px; font-size: 12px; color: #666;">
+        优点：简洁美观，适合移动端<br>
+        缺点：信息稍少
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>卡牌详细信息视图</h3>
+  <div class="mockup">
+    <div class="mockup-header">点击卡牌后的详情界面</div>
+    <div class="mockup-body" style="padding: 15px;">
+      <div style="display: flex; gap: 20px;">
+        <div style="flex: 1; background: linear-gradient(135deg, #2c3e50, #34495e); border-radius: 12px; padding: 20px; color: white;">
+          <div style="text-align: center;">
+            <div style="font-size: 64px; margin-bottom: 10px;">🐉</div>
+            <div style="font-size: 20px; font-weight: bold;">蓝眼白龙</div>
+            <div style="margin-top: 10px; font-size: 14px; color: #87ceeb;">光属性 / 龙族 / SSR</div>
+          </div>
+          <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div>
+                <div class="label">等级</div>
+                <div style="font-size: 18px;">Lv.50</div>
+              </div>
+              <div>
+                <div class="label">攻击力</div>
+                <div style="font-size: 18px; color: #ff6b6b;">3000</div>
+              </div>
+              <div>
+                <div class="label">防御力</div>
+                <div style="font-size: 18px; color: #4ecdc4;">2500</div>
+              </div>
+              <div>
+                <div class="label">生命值</div>
+                <div style="font-size: 18px; color: #95e1d3;">4500</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 15px;">
+            <div class="label" style="margin-bottom: 8px;">进化路线</div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <div style="padding: 8px; background: rgba(255,215,0,0.3); border-radius: 5px; font-size: 12px;">
+                🔥 炎龙王 → Lv.60
+              </div>
+              <div style="color: #888;">或</div>
+              <div style="padding: 8px; background: rgba(0,191,255,0.3); border-radius: 5px; font-size: 12px;">
+                ❄️ 冰霜龙 → Lv.60
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="flex: 1; padding: 15px;">
+          <div class="label" style="margin-bottom: 10px;">技能列表</div>
+          <div style="padding: 10px; background: #f5f5f5; border-radius: 5px; margin-bottom: 10px;">
+            <div style="font-weight: bold;">毁灭之光</div>
+            <div style="font-size: 12px; color: #666;">对敌方造成250%攻击力伤害，光属性敌人额外50%</div>
+          </div>
+          <div style="padding: 10px; background: #f5f5f5; border-radius: 5px; margin-bottom: 10px;">
+            <div style="font-weight: bold;">龙之护盾</div>
+            <div style="font-size: 12px; color: #666;">提升30%防御力，持续3回合</div>
+          </div>
+          <div style="padding: 10px; background: #f5f5f5; border-radius: 5px;">
+            <div style="font-weight: bold;">觉醒（Lv.55解锁）</div>
+            <div style="font-size: 12px; color: #999;">进化后解锁新技能</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

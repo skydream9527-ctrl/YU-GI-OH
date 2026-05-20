@@ -1,0 +1,198 @@
+<h2>游戏主界面设计</h2>
+<p class="subtitle">核心功能模块布局和导航结构</p>
+
+<div class="section">
+  <h3>主界面布局方案</h3>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">首页布局</div>
+      <div class="mockup-body" style="padding: 15px; background: linear-gradient(135deg, #2c3e50, #34495e);">
+        <div style="color: white;">
+          <!-- 顶部状态栏 -->
+          <div style="display: flex; justify-content: space-between; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 5px; margin-bottom: 15px;">
+            <div style="display: flex; gap: 15px;">
+              <div style="font-size: 14px;">👤 玩家: <span style="color: #ffd700;">龙之使者</span></div>
+              <div style="font-size: 14px;">⭐ Lv.35</div>
+            </div>
+            <div style="display: flex; gap: 15px;">
+              <div style="font-size: 14px;">💰 <span style="color: #f1c40f;">12,500</span></div>
+              <div style="font-size: 14px;">💎 <span style="color: #3498db;">80</span></div>
+            </div>
+          </div>
+
+          <!-- 主视觉区域 -->
+          <div style="text-align: center; padding: 30px 20px;">
+            <div style="font-size: 32px; margin-bottom: 10px;">🐉 怪兽召唤师</div>
+            <div style="font-size: 14px; opacity: 0.8; margin-bottom: 20px;">收集 · 养成 · 进化</div>
+
+            <!-- 当前队伍展示 -->
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px;">
+              <div style="font-size: 12px; margin-bottom: 10px; opacity: 0.7;">当前队伍</div>
+              <div style="display: flex; gap: 10px; justify-content: center;">
+                <div style="width: 60px; height: 75px; background: linear-gradient(135deg, #3498db, #5dade2); border-radius: 6px; padding: 8px; text-align: center; border: 2px solid #ffd700;">
+                  <div style="font-size: 24px;">🐉</div>
+                  <div style="font-size: 9px;">蓝眼白龙</div>
+                </div>
+                <div style="width: 60px; height: 75px; background: linear-gradient(135deg, #27ae60, #2ecc71); border-radius: 6px; padding: 8px; text-align: center;">
+                  <div style="font-size: 24px;">🌿</div>
+                  <div style="font-size: 9px;">树人</div>
+                </div>
+                <div style="width: 60px; height: 75px; background: linear-gradient(135deg, #9b59b6, #8e44ad); border-radius: 6px; padding: 8px; text-align: center;">
+                  <div style="font-size: 24px;">👻</div>
+                  <div style="font-size: 9px;">暗影</div>
+                </div>
+                <div style="width: 60px; height: 75px; background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 6px; padding: 8px; text-align: center;">
+                  <div style="font-size: 24px;">⚡</div>
+                  <div style="font-size: 9px;">雷鸟</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部导航 -->
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px;">
+            <div style="text-align: center; padding: 15px 10px; background: rgba(255,255,255,0.15); border-radius: 8px; cursor: pointer;">
+              <div style="font-size: 24px;">🗡️</div>
+              <div style="font-size: 11px; margin-top: 5px;">冒险</div>
+            </div>
+            <div style="text-align: center; padding: 15px 10px; background: rgba(255,255,255,0.15); border-radius: 8px; cursor: pointer;">
+              <div style="font-size: 24px;">🃏</div>
+              <div style="font-size: 11px; margin-top: 5px;">卡牌</div>
+            </div>
+            <div style="text-align: center; padding: 15px 10px; background: rgba(255,255,255,0.15); border-radius: 8px; cursor: pointer;">
+              <div style="font-size: 24px;">✨</div>
+              <div style="font-size: 11px; margin-top: 5px;">召唤</div>
+            </div>
+            <div style="text-align: center; padding: 15px 10px; background: rgba(255,255,255,0.15); border-radius: 8px; cursor: pointer;">
+              <div style="font-size: 24px;">⚙️</div>
+              <div style="font-size: 11px; margin-top: 5px;">设置</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">卡牌收藏界面</div>
+      <div class="mockup-body" style="padding: 15px; background: #f5f5f5;">
+        <!-- 顶部筛选 -->
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+          <div style="padding: 8px 12px; background: #3498db; color: white; border-radius: 5px; font-size: 12px;">全部</div>
+          <div style="padding: 8px 12px; background: #ddd; color: #666; border-radius: 5px; font-size: 12px;">龙族</div>
+          <div style="padding: 8px 12px; background: #ddd; color: #666; border-radius: 5px; font-size: 12px;">战士</div>
+          <div style="padding: 8px 12px; background: #ddd; color: #666; border-radius: 5px; font-size: 12px;">魔法师</div>
+          <div style="padding: 8px 12px; background: #ddd; color: #666; border-radius: 5px; font-size: 12px;">天使</div>
+        </div>
+
+        <!-- 卡牌统计 -->
+        <div style="margin-bottom: 15px; padding: 10px; background: white; border-radius: 5px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px;">
+            <div>收藏进度: <span style="color: #3498db;">45 / 120</span></div>
+            <div>SSR: <span style="color: #ffd700;">3</span> | SR: <span style="color: #9932cc;">12</span> | R: <span style="color: #4169e1;">20</span> | N: <span style="color: #888;">10</span></div>
+          </div>
+        </div>
+
+        <!-- 卡牌网格 -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+          <div style="background: linear-gradient(135deg, #3498db, #5dade2); border-radius: 8px; padding: 10px; text-align: center; color: white; border: 2px solid #ffd700;">
+            <div style="font-size: 24px;">🐉</div>
+            <div style="font-size: 10px; margin-top: 5px;">蓝眼白龙</div>
+            <div style="font-size: 8px; color: #ffd700;">SSR Lv.50</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #27ae60, #2ecc71); border-radius: 8px; padding: 10px; text-align: center; color: white;">
+            <div style="font-size: 24px;">🌿</div>
+            <div style="font-size: 10px; margin-top: 5px;">树人守卫</div>
+            <div style="font-size: 8px;">R Lv.32</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #9b59b6, #8e44ad); border-radius: 8px; padding: 10px; text-align: center; color: white;">
+            <div style="font-size: 24px;">👻</div>
+            <div style="font-size: 10px; margin-top: 5px;">暗影精灵</div>
+            <div style="font-size: 8px;">SR Lv.40</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 8px; padding: 10px; text-align: center; color: white;">
+            <div style="font-size: 24px;">⚡</div>
+            <div style="font-size: 10px; margin-top: 5px;">雷鸟</div>
+            <div style="font-size: 8px;">R Lv.28</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #e74c3c, #c0392b); border-radius: 8px; padding: 10px; text-align: center; color: white;">
+            <div style="font-size: 24px;">🔥</div>
+            <div style="font-size: 10px; margin-top: 5px;">火焰兽</div>
+            <div style="font-size: 8px;">N Lv.15</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #1abc9c, #16a085); border-radius: 8px; padding: 10px; text-align: center; color: white;">
+            <div style="font-size: 24px;">💚</div>
+            <div style="font-size: 10px; margin-top: 5px;">翡翠龙</div>
+            <div style="font-size: 8px;">SR Lv.45</div>
+          </div>
+          <div style="background: #ccc; border-radius: 8px; padding: 10px; text-align: center; color: #999;">
+            <div style="font-size: 24px;">?</div>
+            <div style="font-size: 10px; margin-top: 5px;">未收集</div>
+          </div>
+          <div style="background: #ccc; border-radius: 8px; padding: 10px; text-align: center; color: #999;">
+            <div style="font-size: 24px;">?</div>
+            <div style="font-size: 10px; margin-top: 5px;">未收集</div>
+          </div>
+        </div>
+
+        <!-- 底部详情按钮 -->
+        <div style="margin-top: 15px; text-align: center;">
+          <button style="padding: 10px 30px; background: #3498db; color: white; border: none; border-radius: 5px; font-size: 12px;">查看详情 / 管理队伍</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>召唤合成界面</h3>
+  <div class="mockup">
+    <div class="mockup-header">召唤台 - 合成新怪兽</div>
+    <div class="mockup-body" style="padding: 20px; background: linear-gradient(135deg, #1a1a2e, #16213e);">
+      <div style="color: white; text-align: center;">
+        <div style="font-size: 24px; margin-bottom: 20px;">✨ 怪兽召唤台</div>
+
+        <!-- 合成选项 -->
+        <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 30px;">
+          <div style="padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; width: 150px; text-align: center; border: 2px solid #ffd700;">
+            <div style="font-size: 32px; margin-bottom: 10px;">🔥</div>
+            <div style="font-weight: bold; margin-bottom: 8px;">火焰龙合成</div>
+            <div style="font-size: 12px; color: #ffd700;">消耗:</div>
+            <div style="font-size: 11px; margin-top: 5px;">龙之鳞片 ×10</div>
+            <div style="font-size: 11px;">火焰精华 ×5</div>
+            <div style="font-size: 11px;">金币 ×5000</div>
+            <button style="margin-top: 15px; padding: 8px 15px; background: #ffd700; color: #333; border: none; border-radius: 5px; font-size: 11px; font-weight: bold;">合成</button>
+          </div>
+
+          <div style="padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; width: 150px; text-align: center;">
+            <div style="font-size: 32px; margin-bottom: 10px;">💎</div>
+            <div style="font-weight: bold; margin-bottom: 8px;">神秘召唤</div>
+            <div style="font-size: 12px; color: #3498db;">消耗:</div>
+            <div style="font-size: 11px; margin-top: 5px;">召唤石 ×1</div>
+            <div style="font-size: 11px;">金币 ×10000</div>
+            <div style="font-size: 10px; color: #999; margin-top: 5px;">随机获取稀有怪兽</div>
+            <button style="margin-top: 15px; padding: 8px 15px; background: #3498db; color: white; border: none; border-radius: 5px; font-size: 11px;">召唤</button>
+          </div>
+        </div>
+
+        <!-- 素材库存 -->
+        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px;">
+          <div style="font-size: 12px; margin-bottom: 10px; opacity: 0.7;">当前素材库存</div>
+          <div style="display: flex; gap: 15px; justify-content: center;">
+            <div style="text-align: center;">
+              <div style="width: 50px; height: 50px; background: #f1c40f; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 12px;">鳞片</div>
+              <div style="font-size: 12px; margin-top: 5px;">15</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="width: 50px; height: 50px; background: #e74c3c; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 12px;">火焰</div>
+              <div style="font-size: 12px; margin-top: 5px;">8</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="width: 50px; height: 50px; background: #9b59b6; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 12px;">召唤石</div>
+              <div style="font-size: 12px; margin-top: 5px;">3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

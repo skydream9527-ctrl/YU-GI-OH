@@ -1,0 +1,9 @@
+{"type":"server-started","port":62492,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:62492","screen_dir":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/18576-1779196401/content","state_dir":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/18576-1779196401/state"}
+{"type":"screen-added","file":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/18576-1779196401/content/card-system.html"}
+{"type":"screen-added","file":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/18576-1779196401/content/card-ui.html"}
+{"type":"screen-added","file":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/18576-1779196401/content/evolution-system.html"}
+{"type":"screen-added","file":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/18576-1779196401/content/level-system.html"}
+{"type":"screen-added","file":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/18576-1779196401/content/battle-system.html"}
+{"source":"user-event","type":"click","text":"混合模式\n      \n        怪兽技能 + 魔法卡\n        基础是怪兽回合制战斗，可额外使用魔法卡辅助\n        特点：平衡复杂度与策略性","choice":"hybrid","id":null,"timestamp":1779197705603}
+{"type":"screen-added","file":"/Users/yunhegong/Desktop/github/youxiwang/.superpowers/brainstorm/18576-1779196401/content/magic-card-system.html"}
+{"type":"server-stopped","reason":"idle timeout"}
