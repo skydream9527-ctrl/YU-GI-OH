@@ -5,7 +5,79 @@
     "type": "attack",
     "damageMultiplier": 2.0,
     "energyCost": 2,
-    "description": "造成200%攻击力伤害，火属性敌人额外50%"
+    "description": "造成200%攻击力伤害"
+  },
+  {
+    "id": "burst_stream",
+    "name": "毁灭之爆裂疾风弹",
+    "type": "attack",
+    "damageMultiplier": 3.0,
+    "energyCost": 3,
+    "description": "青眼白龙绝招！造成300%极高光能毁灭伤害"
+  },
+  {
+    "id": "dark_magic_attack",
+    "name": "黑魔导爆裂破",
+    "type": "attack",
+    "damageMultiplier": 2.5,
+    "energyCost": 3,
+    "description": "黑魔导士秘技！造成250%暗影魔法毁灭破坏"
+  },
+  {
+    "id": "inferno_fire_blast",
+    "name": "黑炎弹",
+    "type": "attack",
+    "damageMultiplier": 2.4,
+    "energyCost": 2,
+    "description": "真红眼黑龙咆哮！造成240%黑炎伤害"
+  },
+  {
+    "id": "kuriboh_shield",
+    "name": "栗子球防壁",
+    "type": "defense",
+    "effect": { "defBoost": 0.8, "duration": 2 },
+    "energyCost": 1,
+    "description": "抵挡80%伤害，持续2回合"
+  },
+  {
+    "id": "thunder_force",
+    "name": "超导电波雷击炮",
+    "type": "attack",
+    "damageMultiplier": 3.5,
+    "energyCost": 4,
+    "description": "天空龙神威！造成350%雷霆天罚伤害"
+  },
+  {
+    "id": "god_fist",
+    "name": "神圣之拳",
+    "type": "attack",
+    "damageMultiplier": 4.0,
+    "energyCost": 4,
+    "description": "巨神兵灭世！造成400%粉碎毁灭打击"
+  },
+  {
+    "id": "blaze_cannon",
+    "name": "神圣不死鸟",
+    "type": "attack",
+    "damageMultiplier": 4.5,
+    "energyCost": 5,
+    "description": "翼神龙极焰！造成450%终极神性焚毁伤害"
+  },
+  {
+    "id": "swords_revealing_light",
+    "name": "光之护封剑",
+    "type": "control",
+    "effect": { "stunDuration": 3 },
+    "energyCost": 3,
+    "description": "神圣剑阵封锁敌方3回合无法行动"
+  },
+  {
+    "id": "monster_reborn",
+    "name": "死者苏生",
+    "type": "heal",
+    "effect": { "healPercent": 0.5 },
+    "energyCost": 3,
+    "description": "死者复苏，大幅恢复50%生命值"
   },
   {
     "id": "dragon_shield",
@@ -54,7 +126,7 @@
     "type": "attack",
     "damageMultiplier": 1.8,
     "energyCost": 2,
-    "description": "造成180%攻击力伤害，速度快"
+    "description": "造成180%攻击力伤害"
   },
   {
     "id": "fire_ball",
@@ -63,38 +135,5 @@
     "damageMultiplier": 1.2,
     "energyCost": 1,
     "description": "造成120%攻击力伤害"
-  },
-  {
-    "id": "power_blessing",
-    "name": "力量祝福",
-    "type": "buff",
-    "effect": { "atkBoost": 0.5, "duration": 2 },
-    "energyCost": 2,
-    "description": "提升50%攻击力，持续2回合"
-  },
-  {
-    "id": "weakness",
-    "name": "虚弱",
-    "type": "debuff",
-    "effect": { "atkReduction": 0.3, "duration": 2 },
-    "energyCost": 2,
-    "description": "降低敌方30%攻击力，持续2回合"
-  },
-  {
-    "id": "energy_drain",
-    "name": "能量吸取",
-    "type": "attack",
-    "damageMultiplier": 1.0,
-    "effect": { "energySteal": 1 },
-    "energyCost": 2,
-    "description": "造成100%攻击力伤害，窃取1点能量"
-  },
-  {
-    "id": "group_heal",
-    "name": "群体治愈",
-    "type": "heal",
-    "effect": { "healPercent": 0.15, "targetAll": true },
-    "energyCost": 3,
-    "description": "恢复全体15%生命值"
   }
 ]

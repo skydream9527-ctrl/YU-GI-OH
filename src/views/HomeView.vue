@@ -1,35 +1,73 @@
 <template>
   <div class="home-view">
+    <!-- 玩家状态顶栏 -->
     <header class="player-status">
       <div class="player-info">
+        <span class="player-badge">决斗者</span>
         <span class="player-name">{{ gameStore.player.name }}</span>
         <span class="player-level">Lv.{{ gameStore.player.level }}</span>
       </div>
       <div class="player-resources">
-        <span class="gold">💰 {{ gameStore.player.gold }}</span>
-        <span class="gems">💎 {{ gameStore.player.gems }}</span>
+        <span class="res-item gold">💰 {{ gameStore.player.gold.toLocaleString() }}</span>
+        <span class="res-item gems">💎 {{ gameStore.player.gems.toLocaleString() }}</span>
       </div>
     </header>
 
     <main class="home-main">
-      <h1 class="game-title">怪兽召唤师</h1>
-      <p class="game-subtitle">收集 · 养成 · 进化</p>
+      <!-- 游戏核心标题 -->
+      <div class="title-banner">
+        <h1 class="game-title">👑 天穹决斗者 · YU-GI-OH 👑</h1>
+        <p class="game-subtitle">神圣怪兽召唤 · 卡组策略构建 · 幻神降临</p>
+      </div>
 
+      <!-- 当前出战卡组 -->
       <section class="team-section">
-        <h2>当前队伍</h2>
+        <div class="section-header">
+          <h2 class="section-title">⚔️ 当前首发出战卡组 ⚔️</h2>
+          <div class="team-power">
+            总决斗战力: <span>{{ gameStore.teamPower.toLocaleString() }}</span>
+          </div>
+        </div>
         <div class="team-grid">
           <Card
             v-for="card in gameStore.team"
             :key="card.id"
             :card="card"
-            @click="showCardDetail"
           />
           <div v-if="gameStore.team.length < 4" class="empty-slot">
-            点击"卡牌"添加怪兽
+            <span class="plus-icon">+</span>
+            <span>前往“卡牌”添加出战怪兽</span>
           </div>
         </div>
-        <div class="team-power">
-          队伍战力: {{ gameStore.teamPower }}
+      </section>
+
+      <!-- 快速游戏入口 -->
+      <section class="quick-nav-section">
+        <h2 class="section-title">🎮 决斗模式选择 🎮</h2>
+        <div class="nav-grid">
+          <router-link to="/adventure" class="nav-card adventure">
+            <div class="nav-card-icon">⚔️</div>
+            <div class="nav-card-title">主线剧情关卡</div>
+            <div class="nav-card-desc">挑战九大暗黑关卡，获取稀有卡牌</div>
+          </router-link>
+
+          <router-link to="/summon" class="nav-card summon">
+            <div class="nav-card-icon">🔮</div>
+            <div class="nav-card-title">神能卡包召唤</div>
+            <div class="nav-card-desc">抽卡抽取 青眼白龙、黑魔导士 与 幻神卡</div>
+          </router-link>
+
+          <router-link to="/cards" class="nav-card cards">
+            <div class="nav-card-icon">🎴</div>
+            <div class="nav-card-title">怪兽卡牌图鉴</div>
+            <div class="nav-card-desc">调整出战卡组，提升怪兽等级与进化</div>
+          </router-link>
+
+          <router-link to="/settings" class="nav-card dungeon">
+            <div class="nav-card-icon">🏆</div>
+            <div class="nav-card-title">设置与存档管理</div>
+            <div class="nav-card-desc">调整音效、一键测试解锁或重置数据</div>
+          </router-link>
         </div>
       </section>
     </main>
@@ -46,66 +84,196 @@ const gameStore = useGameStore()
 onMounted(() => {
   gameStore.initializeGame()
 })
-
-function showCardDetail(card) {
-  // TODO: 显示卡牌详情弹窗
-}
 </script>
 
 <style scoped>
 .home-view {
   padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 80px;
 }
 
 .player-status {
   display: flex;
   justify-content: space-between;
-  padding: 15px;
-  background: rgba(0,0,0,0.3);
-  border-radius: 8px;
-  margin-bottom: 20px;
+  align-items: center;
+  padding: 12px 20px;
+  background: rgba(18, 14, 28, 0.95);
+  border: 1px solid var(--ygo-dark-gold);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(243, 210, 96, 0.2);
+  margin-bottom: 25px;
 }
 
-.game-title {
-  text-align: center;
-  font-size: 32px;
-  margin-bottom: 10px;
+.player-badge {
+  background: linear-gradient(135deg, #f3d260, #8a6414);
+  color: #000;
+  font-weight: 900;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 8px;
 }
 
-.game-subtitle {
+.player-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ygo-gold-bright);
+  margin-right: 8px;
+}
+
+.player-level {
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  color: #00f0ff;
+}
+
+.player-resources {
+  display: flex;
+  gap: 15px;
+}
+
+.res-item {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 10px;
+  border-radius: 15px;
+  border: 1px solid rgba(243, 210, 96, 0.3);
+}
+
+.gold { color: var(--ygo-gold-bright); }
+.gems { color: #c040ff; }
+
+.title-banner {
   text-align: center;
-  opacity: 0.8;
   margin-bottom: 30px;
 }
 
+.game-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--ygo-gold-bright);
+  text-shadow: 0 0 15px rgba(243, 210, 96, 0.7);
+  letter-spacing: 2px;
+}
+
+.game-subtitle {
+  font-size: 13px;
+  color: #b0a8ba;
+  margin-top: 6px;
+}
+
 .team-section {
-  background: rgba(255,255,255,0.1);
+  background: rgba(18, 14, 28, 0.9);
   padding: 20px;
-  border-radius: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--ygo-dark-gold);
+  margin-bottom: 30px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 16px;
+  color: var(--ygo-gold-bright);
+}
+
+.team-power {
+  font-size: 14px;
+  color: #b0a8ba;
+}
+
+.team-power span {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--ygo-gold-bright);
+  text-shadow: 0 0 8px var(--ygo-gold);
 }
 
 .team-grid {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.empty-slot {
+  width: 145px;
+  height: 215px;
+  border: 2px dashed rgba(243, 210, 96, 0.4);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(243, 210, 96, 0.6);
+  font-size: 12px;
+  text-align: center;
+  padding: 10px;
+}
+
+.plus-icon {
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+.quick-nav-section {
+  background: rgba(18, 14, 28, 0.9);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--ygo-dark-gold);
+}
+
+.nav-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 15px;
   margin-top: 15px;
 }
 
-.empty-slot {
+.nav-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 150px;
-  background: rgba(255,255,255,0.1);
-  border-radius: 12px;
-  font-size: 12px;
-  opacity: 0.6;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(35, 26, 54, 0.9), rgba(16, 12, 24, 0.9));
+  border: 1px solid var(--ygo-dark-gold);
+  border-radius: 10px;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.3s ease;
+  text-align: center;
 }
 
-.team-power {
-  text-align: center;
-  margin-top: 15px;
-  font-size: 14px;
-  color: #ffd700;
+.nav-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ygo-gold-bright);
+  box-shadow: 0 5px 20px rgba(243, 210, 96, 0.4);
+}
+
+.nav-card-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.nav-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ygo-gold-bright);
+  margin-bottom: 4px;
+}
+
+.nav-card-desc {
+  font-size: 11px;
+  color: #b0a8ba;
 }
 </style>

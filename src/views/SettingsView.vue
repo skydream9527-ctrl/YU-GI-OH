@@ -1,48 +1,47 @@
 <template>
   <div class="settings-view">
-    <h1>设置</h1>
+    <h1 class="page-title">⚙️ 设置与测试大厅</h1>
 
+    <!-- 开发者 / 测试模式工具箱 -->
+    <section class="settings-section test-section">
+      <h2 class="section-title">⚡ 一键体验全阵容 (Test Mode)</h2>
+      <p class="section-desc">快捷获得 100,000 金币、10,000 钻石及 UR 级“青眼白龙”、“黑魔导士”与“三幻神”全套神卡</p>
+      <button class="unlock-btn" @click="unlockAllTest">
+        🚀 一键获得全怪兽卡组 & 资源
+      </button>
+    </section>
+
+    <!-- 存档管理 -->
     <section class="settings-section">
-      <h2>音量设置</h2>
-      <div class="setting-item">
-        <label>音乐音量</label>
+      <h2 class="section-title">💾 存档管理</h2>
+      <div class="btn-group">
+        <button class="save-btn" @click="exportSave">导出本地存档</button>
         <input
-          type="range"
-          v-model="volume"
-          min="0"
-          max="100"
+          type="file"
+          accept=".json"
+          @change="importSave"
+          ref="fileInput"
+          style="display: none"
         />
-        <span>{{ volume }}%</span>
+        <button class="load-btn" @click="triggerImport">导入 JSON 存档</button>
+        <button class="clear-btn" @click="clearSave">重置所有数据</button>
       </div>
     </section>
 
+    <!-- 游戏信息 -->
     <section class="settings-section">
-      <h2>存档管理</h2>
-      <button class="save-btn" @click="exportSave">导出存档</button>
-      <input
-        type="file"
-        accept=".json"
-        @change="importSave"
-        ref="fileInput"
-        style="display: none"
-      />
-      <button class="load-btn" @click="triggerImport">导入存档</button>
-      <button class="clear-btn" @click="clearSave">清除存档</button>
-    </section>
-
-    <section class="settings-section">
-      <h2>游戏信息</h2>
+      <h2 class="section-title">📊 决斗者统计</h2>
       <div class="info-item">
-        <span>版本</span>
-        <span>1.0.0</span>
+        <span>当前版本</span>
+        <span class="info-val">v2.0.0 (Web 重塑版)</span>
       </div>
       <div class="info-item">
-        <span>收藏数</span>
-        <span>{{ gameStore.cards.length }}</span>
+        <span>怪兽收藏数</span>
+        <span class="info-val">{{ gameStore.cards.length }} 张</span>
       </div>
       <div class="info-item">
-        <span>通关关卡</span>
-        <span>{{ gameStore.progress.completedLevels.length }}</span>
+        <span>已通关关卡数</span>
+        <span class="info-val">{{ gameStore.progress.completedLevels.length }} 关</span>
       </div>
     </section>
   </div>
@@ -52,10 +51,26 @@
 import { ref, onMounted } from 'vue'
 import { useGameStore } from '@/stores/gameStore.js'
 import { exportGame, importGame, clearGame } from '@/utils/storage.js'
+import { createBattleMonster } from '@/utils/battle.js'
+import monstersData from '@/data/monsters.json'
 
 const gameStore = useGameStore()
-const volume = ref(80)
 const fileInput = ref(null)
+
+function unlockAllTest() {
+  gameStore.player.gold += 100000
+  gameStore.player.gems += 10000
+
+  monstersData.forEach(m => {
+    const card = createBattleMonster(m, 10)
+    gameStore.addCard(card)
+  })
+
+  // Set team to top 4 UR cards
+  gameStore.team = gameStore.cards.slice(0, 4)
+  gameStore.saveGameData()
+  alert('🎉 已成功获得 100,000 金币、10,000 钻石及全套神级怪兽卡片！')
+}
 
 function exportSave() {
   const data = {
@@ -113,33 +128,83 @@ onMounted(() => {
 <style scoped>
 .settings-view {
   padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+.page-title {
+  font-size: 24px;
+  color: var(--ygo-gold-bright);
+  text-align: center;
+  margin-bottom: 25px;
 }
 
 .settings-section {
-  margin-bottom: 30px;
+  background: rgba(18, 14, 28, 0.95);
+  border: 1px solid var(--ygo-dark-gold);
+  border-radius: 12px;
   padding: 20px;
-  background: rgba(255,255,255,0.1);
-  border-radius: 8px;
+  margin-bottom: 25px;
 }
 
-.setting-item {
+.test-section {
+  border-color: #00f0ff;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.section-title {
+  font-size: 16px;
+  color: var(--ygo-gold-bright);
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  font-size: 12px;
+  color: #b0a8ba;
+  margin-bottom: 15px;
+}
+
+.unlock-btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #00f0ff, #0077ff);
+  color: #000;
+  font-weight: 900;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.btn-group {
   display: flex;
-  align-items: center;
-  gap: 15px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.save-btn, .load-btn {
-  background: #3498db;
-  margin-right: 10px;
+.save-btn, .load-btn, .clear-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
 }
 
-.clear-btn {
-  background: #e74c3c;
-}
+.save-btn { background: #3498db; }
+.load-btn { background: #9b59b6; }
+.clear-btn { background: #e74c3c; }
 
 .info-item {
   display: flex;
   justify-content: space-between;
   padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+}
+
+.info-val {
+  color: var(--ygo-gold);
+  font-family: 'Orbitron', monospace;
 }
 </style>

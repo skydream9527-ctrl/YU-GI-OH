@@ -1,6 +1,18 @@
 <template>
   <div class="battle-ui">
+    <!-- 决斗竞技场 -->
+    <div class="battle-header">
+      <div class="turn-badge">第 {{ battleStore.turn }} 回合</div>
+      <h2 class="duel-title">⚡ 天梯决斗竞技场 ⚡</h2>
+      <div class="energy-badge">
+        <span class="energy-icon">⚡</span>
+        能量: {{ battleStore.playerEnergy }} / {{ battleStore.maxEnergy }}
+      </div>
+    </div>
+
     <div class="battle-field">
+      <!-- 敌方区域 -->
+      <div class="field-label enemy-label">⚔️ 敌方怪兽卡组 ⚔️</div>
       <div class="enemy-side">
         <div 
           v-for="(enemy, index) in battleStore.enemyTeam" 
@@ -8,16 +20,22 @@
           class="monster-slot enemy"
           :class="{ active: index === battleStore.currentEnemyIndex, defeated: enemy.hp <= 0 }"
         >
+          <div class="monster-avatar">
+            <span class="avatar-icon">{{ getRaceIcon(enemy.race) }}</span>
+          </div>
           <div class="monster-info">
             <div class="monster-name">{{ enemy.name }}</div>
             <div class="hp-bar">
-              <div class="hp-fill" :style="{ width: (enemy.hp / enemy.maxHp * 100) + '%' }"></div>
+              <div class="hp-fill" :style="{ width: Math.max(0, (enemy.hp / enemy.maxHp * 100)) + '%' }"></div>
             </div>
-            <div class="hp-text">{{ enemy.hp }}/{{ enemy.maxHp }}</div>
+            <div class="hp-text">{{ Math.max(0, enemy.hp) }} / {{ enemy.maxHp }}</div>
+            <div class="monster-stats">ATK {{ enemy.atk }} | DEF {{ enemy.def }}</div>
           </div>
         </div>
       </div>
 
+      <!-- 我方区域 -->
+      <div class="field-label player-label">🛡️ 我方怪兽卡组 (点击可切换上阵) 🛡️</div>
       <div class="player-side">
         <div 
           v-for="(monster, index) in battleStore.playerTeam" 
@@ -26,60 +44,68 @@
           :class="{ active: index === battleStore.currentPlayerIndex, defeated: monster.hp <= 0 }"
           @click="switchToMonster(index)"
         >
+          <div class="monster-avatar">
+            <span class="avatar-icon">{{ getRaceIcon(monster.race) }}</span>
+          </div>
           <div class="monster-info">
             <div class="monster-name">{{ monster.name }}</div>
             <div class="hp-bar">
-              <div class="hp-fill" :style="{ width: (monster.hp / monster.maxHp * 100) + '%' }"></div>
+              <div class="hp-fill" :style="{ width: Math.max(0, (monster.hp / monster.maxHp * 100)) + '%' }"></div>
             </div>
-            <div class="hp-text">{{ monster.hp }}/{{ monster.maxHp }}</div>
+            <div class="hp-text">{{ Math.max(0, monster.hp) }} / {{ monster.maxHp }}</div>
+            <div class="monster-stats">ATK {{ monster.atk }} | DEF {{ monster.def }}</div>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- 技能操控面板 -->
     <div class="battle-controls">
-      <div class="energy-display">
-        能量: {{ battleStore.playerEnergy }}/{{ battleStore.maxEnergy }}
-      </div>
-      <div class="turn-display">
-        回合: {{ battleStore.turn }}
-      </div>
-      
       <div v-if="battleStore.isPlayerTurn && battleStore.battleStatus === 'active'" class="skill-panel">
-        <button
-          v-for="skillId in battleStore.availableSkills"
-          :key="skillId"
-          class="skill-btn"
-          :disabled="!canUseSkill(skillId)"
-          @click="useSkill(skillId)"
-        >
-          {{ getSkillName(skillId) }}
-          <span class="skill-cost">{{ getSkillCost(skillId) }}能量</span>
-        </button>
+        <h3 class="panel-subtitle">选择本回合释放的发动卡 / 秘技：</h3>
+        <div class="skill-list">
+          <button
+            v-for="skillId in battleStore.availableSkills"
+            :key="skillId"
+            class="skill-btn"
+            :disabled="!canUseSkill(skillId)"
+            @click="useSkill(skillId)"
+          >
+            <span class="skill-name">{{ getSkillName(skillId) }}</span>
+            <span class="skill-desc">{{ getSkillDesc(skillId) }}</span>
+            <span class="skill-cost">消耗 {{ getSkillCost(skillId) }} ⚡</span>
+          </button>
+        </div>
       </div>
       
       <div v-else-if="battleStore.battleStatus === 'active'" class="waiting">
-        敌方回合...
+        <span class="waiting-pulse">⚔️ 敌方思考计算中...</span>
       </div>
     </div>
 
-    <div v-if="battleStore.battleStatus !== 'active' && battleStore.battleStatus !== 'idle'" class="battle-result">
-      <h2>{{ battleStore.battleStatus === 'victory' ? '胜利!' : '失败...' }}</h2>
-      <div v-if="battleStore.rewards" class="rewards">
-        <p>经验: +{{ battleStore.rewards.exp }}</p>
-        <p>金币: +{{ battleStore.rewards.gold }}</p>
+    <!-- 胜利/失败 结算弹窗 -->
+    <div v-if="battleStore.battleStatus !== 'active' && battleStore.battleStatus !== 'idle'" class="battle-result-overlay">
+      <div class="battle-result-panel" :class="battleStore.battleStatus">
+        <h2>{{ battleStore.battleStatus === 'victory' ? '🏆 决斗胜利 VICTORY!' : '☠️ 决斗失败 DEFEAT...' }}</h2>
+        <div v-if="battleStore.rewards" class="rewards">
+          <p>🎖️ 决斗经验: +{{ battleStore.rewards.exp }}</p>
+          <p>💰 获得金币: +{{ battleStore.rewards.gold }}</p>
+        </div>
+        <button class="action-btn" @click="finishBattle">
+          {{ battleStore.battleStatus === 'victory' ? '领取奖励并返回' : '重新整备' }}
+        </button>
       </div>
-      <button class="action-btn" @click="finishBattle">
-        {{ battleStore.battleStatus === 'victory' ? '领取奖励' : '返回' }}
-      </button>
     </div>
 
+    <!-- 决斗战报日志 -->
     <div class="battle-log">
+      <div class="log-title">📜 实时决斗战报 (Battle Log)</div>
       <div v-for="(log, index) in battleStore.battleLog.slice(-5)" :key="index" class="log-entry">
+        <span class="log-turn">[T{{ log.turn }}]</span>
         <span class="log-actor">{{ log.actor }}</span>
-        <span class="log-skill">{{ log.skill }}</span>
-        <span v-if="log.result?.damage" class="log-damage">-{{ log.result.damage }}</span>
-        <span v-if="log.result?.healAmount" class="log-heal">+{{ log.result.healAmount }}</span>
+        <span class="log-skill">发动《{{ log.skill }}》</span>
+        <span v-if="log.result?.damage" class="log-damage">-[{{ log.result.damage }}] 伤害</span>
+        <span v-if="log.result?.healAmount" class="log-heal">+[{{ log.result.healAmount }}] 回复</span>
       </div>
     </div>
   </div>
@@ -89,8 +115,22 @@
 import { useBattleStore } from '@/stores/battleStore.js'
 
 const battleStore = useBattleStore()
-
 const emit = defineEmits(['finish'])
+
+const RACE_ICONS = {
+  dragon: '🐉',
+  spellcaster: '🧙‍♂️',
+  fiend: '😈',
+  'divine-beast': '👁️',
+  elf: '🌿',
+  spirit: '👻',
+  bird: '⚡',
+  demon: '🔥'
+}
+
+function getRaceIcon(race) {
+  return RACE_ICONS[race] || '🐉'
+}
 
 function canUseSkill(skillId) {
   const skillData = battleStore.getSkillData(skillId)
@@ -101,6 +141,11 @@ function canUseSkill(skillId) {
 function getSkillName(skillId) {
   const skillData = battleStore.getSkillData(skillId)
   return skillData?.name || skillId
+}
+
+function getSkillDesc(skillId) {
+  const skillData = battleStore.getSkillData(skillId)
+  return skillData?.description || ''
 }
 
 function getSkillCost(skillId) {
@@ -128,176 +173,259 @@ function finishBattle() {
 .battle-ui {
   padding: 20px;
   min-height: 100vh;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: radial-gradient(circle at 50% 20%, #1c142c 0%, #0a0812 100%);
+  color: #f3d260;
+  padding-bottom: 80px;
+}
+
+.battle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: rgba(18, 14, 28, 0.9);
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--ygo-dark-gold);
+  box-shadow: 0 0 15px rgba(243, 210, 96, 0.2);
+}
+
+.duel-title {
+  font-size: 20px;
+  color: var(--ygo-gold-bright);
+  text-shadow: 0 0 10px rgba(243, 210, 96, 0.6);
+}
+
+.turn-badge, .energy-badge {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--ygo-gold);
 }
 
 .battle-field {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  margin-bottom: 30px;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.field-label {
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 2px;
+  color: #b0a8ba;
 }
 
 .enemy-side, .player-side {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .monster-slot {
-  padding: 15px;
-  background: rgba(255,255,255,0.1);
-  border-radius: 12px;
-  min-width: 120px;
+  position: relative;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(28, 24, 36, 0.9), rgba(12, 10, 18, 0.9));
+  border-radius: 10px;
+  min-width: 140px;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid #5a4614;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .monster-slot.active {
-  box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+  border-color: var(--ygo-gold-bright);
+  box-shadow: 0 0 20px rgba(243, 210, 96, 0.6);
   transform: scale(1.05);
 }
 
 .monster-slot.defeated {
-  opacity: 0.5;
+  opacity: 0.35;
+  filter: grayscale(100%);
   cursor: not-allowed;
 }
 
 .monster-slot.enemy {
-  border: 2px solid #e74c3c;
+  border-color: #ff4d4d;
 }
 
 .monster-slot.player {
-  border: 2px solid #3498db;
+  border-color: #00f0ff;
 }
 
-.monster-info {
-  text-align: center;
+.avatar-icon {
+  font-size: 36px;
 }
 
 .monster-name {
   font-weight: bold;
-  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--ygo-gold-bright);
+  margin: 4px 0;
 }
 
 .hp-bar {
+  width: 100%;
   height: 8px;
-  background: rgba(255,255,255,0.2);
+  background: rgba(0, 0, 0, 0.8);
   border-radius: 4px;
   overflow: hidden;
-  margin-bottom: 5px;
+  margin: 4px 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .hp-fill {
   height: 100%;
-  background: #2ecc71;
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  transition: width 0.4s ease;
+}
+
+.enemy .hp-fill {
+  background: linear-gradient(90deg, #ef4444, #f87171);
 }
 
 .hp-text {
-  font-size: 12px;
-  opacity: 0.8;
+  font-size: 11px;
+  font-family: 'Orbitron', monospace;
+  color: #fff;
+}
+
+.monster-stats {
+  font-size: 10px;
+  color: var(--ygo-gold);
+  font-weight: bold;
+  margin-top: 2px;
 }
 
 .battle-controls {
-  background: rgba(255,255,255,0.1);
+  background: rgba(18, 14, 28, 0.95);
   border-radius: 12px;
-  padding: 20px;
+  padding: 16px;
+  border: 1px solid var(--ygo-dark-gold);
+  margin-bottom: 20px;
 }
 
-.energy-display, .turn-display {
-  margin-bottom: 15px;
-  font-size: 18px;
+.panel-subtitle {
+  font-size: 13px;
+  color: var(--ygo-gold);
+  margin-bottom: 12px;
 }
 
-.skill-panel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
 }
 
 .skill-btn {
-  padding: 12px 20px;
-  background: #3498db;
-  color: white;
-  border: none;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: linear-gradient(135deg, #2b2040, #171124);
+  color: var(--ygo-gold-bright);
+  border: 1px solid var(--ygo-dark-gold);
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.2s ease;
+  text-align: left;
 }
 
 .skill-btn:hover:not(:disabled) {
-  background: #2980b9;
+  border-color: var(--ygo-gold);
+  background: linear-gradient(135deg, #3d2d5c, #231936);
+  box-shadow: 0 0 12px rgba(243, 210, 96, 0.3);
 }
 
 .skill-btn:disabled {
-  background: #7f8c8d;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
+.skill-name {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.skill-desc {
+  font-size: 11px;
+  color: #b0a8ba;
+  margin: 4px 0;
+}
+
 .skill-cost {
-  display: block;
-  font-size: 12px;
-  opacity: 0.8;
+  font-size: 11px;
+  color: #00f0ff;
+  font-weight: bold;
 }
 
 .waiting {
   text-align: center;
-  font-size: 18px;
-  opacity: 0.8;
+  padding: 20px;
+  font-size: 16px;
+  color: #c040ff;
 }
 
-.battle-result {
+.battle-result-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.battle-result-panel {
+  background: linear-gradient(135deg, #1c142c, #0a0812);
+  border: 2px solid var(--ygo-gold);
+  padding: 30px 40px;
+  border-radius: 16px;
   text-align: center;
-  padding: 30px;
-  background: rgba(0,0,0,0.5);
-  border-radius: 12px;
-  margin-top: 20px;
-}
-
-.battle-result h2 {
-  color: #ffd700;
-  margin-bottom: 20px;
-}
-
-.rewards {
-  margin-bottom: 20px;
+  box-shadow: 0 0 40px rgba(243, 210, 96, 0.5);
 }
 
 .action-btn {
-  padding: 15px 30px;
-  background: #2ecc71;
-  color: white;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #f3d260, #8a6414);
+  color: #000;
+  font-weight: 900;
+  font-size: 15px;
   border: none;
-  border-radius: 8px;
+  border-radius: 20px;
   cursor: pointer;
-  font-size: 16px;
 }
 
 .battle-log {
-  margin-top: 20px;
-  padding: 15px;
-  background: rgba(0,0,0,0.3);
+  background: rgba(10, 8, 16, 0.9);
   border-radius: 8px;
+  padding: 12px;
+  border: 1px solid rgba(243, 210, 96, 0.3);
+}
+
+.log-title {
+  font-size: 12px;
+  color: var(--ygo-gold);
+  margin-bottom: 8px;
 }
 
 .log-entry {
-  padding: 5px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.log-actor {
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-.log-damage {
-  color: #e74c3c;
-  margin-left: 10px;
-}
-
-.log-heal {
-  color: #2ecc71;
-  margin-left: 10px;
-}
+.log-turn { color: #888; margin-right: 6px; }
+.log-actor { color: var(--ygo-gold-bright); font-weight: bold; margin-right: 6px; }
+.log-skill { color: #00f0ff; }
+.log-damage { color: #ff4d4d; font-weight: bold; margin-left: 6px; }
+.log-heal { color: #10b981; font-weight: bold; margin-left: 6px; }
 </style>

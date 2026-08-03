@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Orbitron:wght@500;700;900&display=swap');
+
+:root {
+  --ygo-gold: #f3d260;
+  --ygo-gold-bright: #fff2a1;
+  --ygo-dark-gold: #9a7620;
+  --ygo-bg-dark: #0a0a10;
+  --ygo-panel-bg: rgba(18, 16, 28, 0.92);
+  --ygo-card-bg: linear-gradient(135deg, #1c1824 0%, #0d0b12 100%);
+  --ygo-border-gold: linear-gradient(135deg, #f3d260 0%, #8a6414 100%);
+  --ygo-neon-cyan: #00f0ff;
+  --ygo-neon-purple: #c040ff;
+  --ygo-light: #ffe600;
+  --ygo-dark: #a855f7;
+  --ygo-fire: #ff4d4d;
+  --ygo-water: #3b82f6;
+  --ygo-earth: #10b981;
+  --ygo-wind: #06b6d4;
+  --ygo-divine: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--ygo-bg-dark);
+  background-image: 
+    radial-gradient(circle at 50% 10%, rgba(192, 64, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(243, 210, 96, 0.1), transparent 50%),
+    linear-gradient(to bottom, #050508, #110d1c);
+  color: #f1edec;
+  font-family: 'Cinzel', 'Noto Serif SC', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 16, 0.9);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ygo-dark-gold);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ygo-gold);
+}
+
+/* Yu-Gi-Oh Card Styles */
+.card-container {
+  position: relative;
+  width: 140px;
+  height: 205px;
+  border-radius: 8px;
+  background: var(--ygo-card-bg);
+  border: 2px solid #9a7620;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  user-select: none;
+}
+
+.card-container:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 10px 25px rgba(243, 210, 96, 0.4), inset 0 0 15px rgba(243, 210, 96, 0.2);
+  border-color: var(--ygo-gold-bright);
+}
+
+/* Rarity Accents */
+.card-ur {
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), inset 0 0 12px rgba(255, 215, 0, 0.3);
+  animation: urGlow 3s infinite alternate;
+}
+
+.card-ssr {
+  border: 2px solid #c040ff;
+  box-shadow: 0 0 15px rgba(192, 64, 255, 0.5);
+}
+
+.card-sr {
+  border: 2px solid #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+}
+
+@keyframes urGlow {
+  0% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.5), inset 0 0 10px rgba(255, 215, 0, 0.3); }
+  100% { box-shadow: 0 0 30px rgba(255, 242, 161, 0.9), inset 0 0 20px rgba(255, 242, 161, 0.5); }
+}
+
+.card-image {
+  height: 95px;
+  background: radial-gradient(circle, #2a2238 0%, #110e17 100%);
+  border: 1px solid var(--ygo-dark-gold);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-icon {
+  font-size: 42px;
+  filter: drop-shadow(0 0 8px rgba(243, 210, 96, 0.6));
+}
+
+.card-info {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ygo-gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.card-meta {
+  font-size: 10px;
+  color: #b0a8ba;
+  margin-top: 1px;
+}
+
+.card-stats {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 3px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(243, 210, 96, 0.3);
+  color: var(--ygo-gold);
+}
+
+.card-rarity-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 5px;
+  background: linear-gradient(135deg, #f3d260, #8a6414);
+  color: #000;
+  border-radius: 3px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(12, 10, 20, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--ygo-dark-gold);
+  box-shadow: 0 -5px 20px rgba(0,0,0,0.8);
+  z-index: 1000;
+}
+
+.nav-item {
+  color: #9088a0;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover, .nav-item.router-link-active {
+  color: var(--ygo-gold-bright);
+  background: rgba(243, 210, 96, 0.15);
+  text-shadow: 0 0 8px var(--ygo-gold);
+  box-shadow: inset 0 0 10px rgba(243, 210, 96, 0.2);
+}

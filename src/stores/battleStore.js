@@ -8,6 +8,7 @@ import {
   calculateExperience 
 } from '@/utils/battle.js'
 import { useGameStore } from './gameStore.js'
+import skillsData from '@/data/skills.json'
 
 export const useBattleStore = defineStore('battle', () => {
   const playerTeam = ref([])
@@ -170,21 +171,7 @@ export const useBattleStore = defineStore('battle', () => {
   }
 
   function getSkillData(skillId) {
-    const skillsMap = {
-      'fire_breath': { id: 'fire_breath', name: '龙之火焰', type: 'attack', damageMultiplier: 2.0, energyCost: 2 },
-      'dragon_shield': { id: 'dragon_shield', name: '龙之护盾', type: 'defense', effect: { defBoost: 0.3, duration: 3 }, energyCost: 1 },
-      'flame_armor': { id: 'flame_armor', name: '火焰铠甲', type: 'defense', effect: { defBoost: 0.2 }, energyCost: 2 },
-      'root_bind': { id: 'root_bind', name: '根须束缚', type: 'control', effect: { stunDuration: 2 }, energyCost: 2 },
-      'nature_heal': { id: 'nature_heal', name: '自然治愈', type: 'heal', effect: { healPercent: 0.25 }, energyCost: 2 },
-      'shadow_strike': { id: 'shadow_strike', name: '暗影突袭', type: 'attack', damageMultiplier: 1.5, energyCost: 3 },
-      'lightning_bolt': { id: 'lightning_bolt', name: '闪电突袭', type: 'attack', damageMultiplier: 1.8, energyCost: 2 },
-      'fire_ball': { id: 'fire_ball', name: '火球术', type: 'attack', damageMultiplier: 1.2, energyCost: 1 },
-      'power_blessing': { id: 'power_blessing', name: '力量祝福', type: 'buff', effect: { atkBoost: 0.5, duration: 2 }, energyCost: 2 },
-      'weakness': { id: 'weakness', name: '虚弱', type: 'debuff', effect: { atkReduction: 0.3, duration: 2 }, energyCost: 2 },
-      'energy_drain': { id: 'energy_drain', name: '能量吸取', type: 'attack', damageMultiplier: 1.0, energyCost: 2 },
-      'group_heal': { id: 'group_heal', name: '群体治愈', type: 'heal', effect: { healPercent: 0.15, targetAll: true }, energyCost: 3 }
-    }
-    return skillsMap[skillId] || null
+    return skillsData.find(s => s.id === skillId) || null
   }
 
   function collectRewards() {
