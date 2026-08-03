@@ -20,7 +20,7 @@
       <!-- 游戏核心标题 -->
       <div class="title-banner">
         <h1 class="game-title">👑 天穹决斗者 · YU-GI-OH 👑</h1>
-        <p class="game-subtitle">神圣怪兽召唤 · 卡组策略构建 · 幻神降临</p>
+        <p class="game-subtitle">神圣怪兽召唤 · 融合降临 · 连锁博弈 · 天梯塔试炼</p>
       </div>
 
       <!-- 当前出战卡组 -->
@@ -54,16 +54,22 @@
             <div class="nav-card-desc">挑战暗黑关卡，获取稀有卡牌与金币</div>
           </router-link>
 
+          <router-link to="/spire" class="nav-card spire-nav">
+            <div class="nav-card-icon">🗼</div>
+            <div class="nav-card-title">无尽决斗天梯塔 (Spire)</div>
+            <div class="nav-card-desc">100层强者试炼，挑战海马濑人与暗游戏宿敌</div>
+          </router-link>
+
           <router-link to="/summon" class="nav-card summon">
             <div class="nav-card-icon">🔮</div>
             <div class="nav-card-title">神能卡包召唤 (10x)</div>
-            <div class="nav-card-desc">十连抽获得 青眼白龙、黑魔导士 与 幻神卡</div>
+            <div class="nav-card-desc">十连抽爆出 青眼白龙、黑魔导士 与 幻神卡</div>
           </router-link>
 
           <router-link to="/cards" class="nav-card cards">
             <div class="nav-card-icon">🎴</div>
-            <div class="nav-card-title">怪兽图鉴 & 圣光进化</div>
-            <div class="nav-card-desc">调整卡组，使怪兽升华进化</div>
+            <div class="nav-card-title">怪兽图鉴 · 进化 & 融合</div>
+            <div class="nav-card-desc">融合神能降临，生成卡组分享码</div>
           </router-link>
 
           <router-link to="/dungeon/1" class="nav-card dungeon-nav">
@@ -287,6 +293,8 @@ onMounted(() => {
   border-color: var(--ygo-gold-bright);
   box-shadow: 0 5px 20px rgba(243, 210, 96, 0.4);
 }
+
+.spire-nav { border-color: #00f0ff; }
 
 .nav-card-icon {
   font-size: 36px;

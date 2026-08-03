@@ -1,5 +1,45 @@
 [
   {
+    "id": "spell_polymerization",
+    "name": "融合 (Polymerization)",
+    "type": "spell",
+    "category": "fusion",
+    "rarity": "SSR",
+    "energyCost": 2,
+    "effect": { "triggerFusion": true },
+    "description": "【通常魔法】将手牌/场上的指定融合素材怪兽送去墓地，神圣召唤出强大的融合怪兽！"
+  },
+  {
+    "id": "field_orichalcos",
+    "name": "奥利哈刚的结界",
+    "type": "field",
+    "category": "field",
+    "rarity": "UR",
+    "energyCost": 2,
+    "effect": { "atkBoostAll": 500, "protectBackrow": true },
+    "description": "【场地魔法】己方全体怪兽攻击力提升500点！结界铭文闪耀！"
+  },
+  {
+    "id": "field_mountain",
+    "name": "山 (Mountain)",
+    "type": "field",
+    "category": "field",
+    "rarity": "SR",
+    "energyCost": 1,
+    "effect": { "raceBoost": { "dragon": 400, "bird": 400 } },
+    "description": "【场地魔法】龙族与鸟族怪兽攻击力/防御力提升400点！"
+  },
+  {
+    "id": "field_yami",
+    "name": "暗之领域 (Yami)",
+    "type": "field",
+    "category": "field",
+    "rarity": "SR",
+    "energyCost": 1,
+    "effect": { "raceBoost": { "spellcaster": 400, "fiend": 400 } },
+    "description": "【场地魔法】魔法师族与恶魔族怪兽攻击力/防御力提升400点！"
+  },
+  {
     "id": "exodia_head",
     "name": "被封印的埃及使者",
     "type": "exodia",

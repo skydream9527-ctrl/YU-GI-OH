@@ -1,5 +1,31 @@
 [
   {
+    "id": "blue_eyes_ultimate_dragon",
+    "name": "青眼究极龙",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "UR",
+    "baseAtk": 4500,
+    "baseDef": 3800,
+    "baseHp": 6000,
+    "skills": ["burst_stream", "thunder_force"],
+    "isFusion": true,
+    "fusionMaterials": ["blue_eyes_white_dragon", "blue_eyes_white_dragon", "blue_eyes_white_dragon"]
+  },
+  {
+    "id": "red_eyes_dark_dragoon",
+    "name": "超魔导龙骑士·黑魔导真红眼",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "baseAtk": 3000,
+    "baseDef": 2500,
+    "baseHp": 4500,
+    "skills": ["dark_magic_attack", "inferno_fire_blast"],
+    "isFusion": true,
+    "fusionMaterials": ["dark_magician", "red_eyes_black_dragon"]
+  },
+  {
     "id": "blue_eyes_white_dragon",
     "name": "青眼白龙",
     "attribute": "light",

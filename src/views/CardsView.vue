@@ -3,7 +3,12 @@
     <header class="cards-header">
       <div class="header-title-row">
         <h1>🎴 怪兽卡牌图鉴 & 卡组</h1>
-        <button class="evo-btn-shortcut" @click="openEvolutionWithSelected">✨ 怪兽圣光进化</button>
+        <div class="action-btns-group">
+          <button class="evo-btn-shortcut" @click="openEvolutionWithSelected">✨ 圣光进化</button>
+          <button class="fusion-btn-shortcut" @click="showFusionModal = true">🌀 融合神能</button>
+          <button class="share-btn-shortcut" @click="exportDeckCode">📋 导出卡组码</button>
+          <button class="import-btn-shortcut" @click="importDeckCode">📥 导入卡组码</button>
+        </div>
       </div>
       <div class="collection-stats">
         当前收藏进度: <span>{{ gameStore.cards.length }}</span> / {{ totalMonsters }} 张
@@ -42,6 +47,12 @@
       @close="showEvolutionModal = false"
       @evolved="onMonsterEvolved"
     />
+
+    <!-- 融合 Modal -->
+    <FusionModal
+      v-if="showFusionModal"
+      @close="showFusionModal = false"
+    />
   </div>
 </template>
 
@@ -51,12 +62,15 @@ import { useGameStore } from '@/stores/gameStore.js'
 import Card from '@/components/Card.vue'
 import CardDetail from '@/components/CardDetail.vue'
 import EvolutionModal from '@/components/EvolutionModal.vue'
+import FusionModal from '@/components/FusionModal.vue'
 import monstersData from '@/data/monsters.json'
+import { createBattleMonster } from '@/utils/battle.js'
 
 const gameStore = useGameStore()
 
 const selectedCard = ref(null)
 const showEvolutionModal = ref(false)
+const showFusionModal = ref(false)
 const evolutionMonster = ref(null)
 
 const currentFilter = ref('all')
@@ -97,6 +111,35 @@ function onMonsterEvolved() {
   gameStore.initializeGame()
 }
 
+function exportDeckCode() {
+  const ids = gameStore.team.map(c => c.templateId || c.id)
+  const code = 'YGO-' + btoa(ids.join(','))
+  navigator.clipboard?.writeText(code)
+  alert(`📋 卡组分享码已生成并复制到剪贴板！\n分享码：${code}`)
+}
+
+function importDeckCode() {
+  const input = prompt('请输入卡组分享码 (例如 YGO-...)：')
+  if (input && input.startsWith('YGO-')) {
+    try {
+      const raw = atob(input.substring(4))
+      const ids = raw.split(',')
+      const newTeam = []
+      ids.forEach(templateId => {
+        const m = monstersData.find(x => x.id === templateId) || monstersData[0]
+        const card = createBattleMonster(m, 5)
+        newTeam.push(card)
+        gameStore.addCard(card)
+      })
+      gameStore.team = newTeam
+      gameStore.saveGameData()
+      alert('🎉 成功导入全新最强卡组！')
+    } catch {
+      alert('❌ 无效的卡组分享码！')
+    }
+  }
+}
+
 onMounted(() => {
   gameStore.initializeGame()
 })
@@ -122,6 +165,8 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .cards-header h1 {
@@ -129,16 +174,25 @@ onMounted(() => {
   color: var(--ygo-gold-bright);
 }
 
-.evo-btn-shortcut {
-  padding: 8px 18px;
-  background: linear-gradient(135deg, #ffd700, #ff8c00);
-  color: #000;
+.action-btns-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.evo-btn-shortcut, .fusion-btn-shortcut, .share-btn-shortcut, .import-btn-shortcut {
+  padding: 6px 14px;
   font-weight: 900;
+  font-size: 11px;
   border: none;
   border-radius: 15px;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
 }
+
+.evo-btn-shortcut { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; }
+.fusion-btn-shortcut { background: linear-gradient(135deg, #c040ff, #7e22ce); color: #fff; }
+.share-btn-shortcut { background: rgba(0, 240, 255, 0.2); color: #00f0ff; border: 1px solid #00f0ff; }
+.import-btn-shortcut { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; }
 
 .collection-stats {
   font-size: 13px;
@@ -167,14 +221,12 @@ onMounted(() => {
   border-radius: 20px;
   cursor: pointer;
   font-size: 13px;
-  transition: all 0.2s;
 }
 
 .filter-bar button.active {
   background: rgba(243, 210, 96, 0.2);
   color: var(--ygo-gold-bright);
   border-color: var(--ygo-gold-bright);
-  box-shadow: inset 0 0 8px rgba(243, 210, 96, 0.3);
 }
 
 .cards-grid {
