@@ -2,41 +2,66 @@
   <div class="summon-panel">
     <div class="summon-header">
       <h2 class="banner-title">🔮 神圣怪兽卡包召唤阵 🔮</h2>
-      <p class="banner-subtitle">必定获得怪兽卡片！最高可获得 UR 级“三幻神”与“青眼白龙”</p>
+      <p class="banner-subtitle">必定获得怪兽卡片！最高可爆出 UR 级“三幻神”、“青眼白龙”及埃及使者部件</p>
     </div>
 
     <div class="summon-options">
-      <div
-        v-for="option in summonOptions"
-        :key="option.id"
-        class="summon-option"
-      >
-        <div class="option-icon">{{ option.icon }}</div>
-        <div class="option-name">{{ option.name }}</div>
-        <div class="option-desc">{{ option.description }}</div>
-        <div class="option-cost">
-          <span v-if="option.goldCost">💰 {{ option.goldCost.toLocaleString() }} 金币</span>
-          <span v-if="option.gemCost">💎 {{ option.gemCost }} 钻石</span>
-        </div>
+      <!-- 单抽 -->
+      <div class="summon-option">
+        <div class="option-icon">📦</div>
+        <div class="option-name">单张卡包召唤</div>
+        <div class="option-desc">概率获得 R / SR / SSR 级怪兽</div>
+        <div class="option-cost">💰 1,000 金币</div>
         <button
           class="summon-btn"
-          :disabled="!canSummon(option)"
-          @click="performSummon(option)"
+          :disabled="gameStore.player.gold < 1000"
+          @click="performSummon(1)"
         >
-          {{ canSummon(option) ? '立即召唤' : '资源不足' }}
+          单抽召唤
+        </button>
+      </div>
+
+      <!-- 十连抽 -->
+      <div class="summon-option multi-pull">
+        <div class="option-icon">✨</div>
+        <div class="option-name">十连神圣召唤 (10x Pull)</div>
+        <div class="option-desc">保底获得 SR 以上怪兽！额外赠送契约徽章</div>
+        <div class="option-cost">💰 9,000 金币 (9折) / 💎 900 钻石</div>
+        <button
+          class="summon-btn multi-btn"
+          :disabled="gameStore.player.gold < 9000 && gameStore.player.gems < 900"
+          @click="performSummon(10)"
+        >
+          🚀 爆发十连抽！
+        </button>
+      </div>
+
+      <!-- 幻神限定阵 -->
+      <div class="summon-option god-pull">
+        <div class="option-icon">⚡</div>
+        <div class="option-name">幻神限定召唤阵</div>
+        <div class="option-desc">神级强力契约！高概率爆出 UR 青眼白龙/幻神卡</div>
+        <div class="option-cost">💎 300 钻石</div>
+        <button
+          class="summon-btn god-btn"
+          :disabled="gameStore.player.gems < 300"
+          @click="performGodSummon"
+        >
+          ⚡ 幻神降临召唤
         </button>
       </div>
     </div>
 
-    <!-- 召唤结果金光爆棚弹窗 -->
-    <div v-if="resultMonster" class="summon-result-overlay">
-      <div class="summon-result-panel" :class="`rarity-${resultMonster.rarity.toLowerCase()}`">
-        <div class="result-light-ray"></div>
-        <h3 class="result-title">🌟 契约完成！召唤成功！ 🌟</h3>
-        <div class="result-card-box">
-          <Card :card="resultMonster" />
+    <!-- 召唤结果网格弹窗 (10x Grid) -->
+    <div v-if="resultCards.length > 0" class="summon-result-overlay">
+      <div class="summon-result-panel" :class="{ 'is-ten': resultCards.length > 1 }">
+        <h3 class="result-title">🌟 契约完成！获得以下卡牌！ 🌟</h3>
+        <div class="result-cards-grid">
+          <div v-for="(card, i) in resultCards" :key="i" class="grid-card-item">
+            <Card :card="card" />
+          </div>
         </div>
-        <button class="close-btn" @click="closeResult">加入卡库 (Confirm)</button>
+        <button class="close-btn" @click="closeResult">全部收下 (Confirm)</button>
       </div>
     </div>
   </div>
@@ -50,78 +75,66 @@ import { createBattleMonster } from '@/utils/battle.js'
 import monstersData from '@/data/monsters.json'
 
 const gameStore = useGameStore()
-const resultMonster = ref(null)
+const resultCards = ref([])
 
-const summonOptions = [
-  {
-    id: 'gold_summon',
-    name: '金币标准卡包',
-    icon: '📦',
-    description: '概率获得 R / SR 级基础怪兽',
-    goldCost: 1000,
-    rates: { N: 0.4, R: 0.5, SR: 0.1, SSR: 0, UR: 0 }
-  },
-  {
-    id: 'gem_summon',
-    name: '钻石神圣卡包',
-    icon: '🔮',
-    description: '大幅提升 SR / SSR 级稀有怪兽概率',
-    gemCost: 100,
-    rates: { N: 0.1, R: 0.4, SR: 0.35, SSR: 0.1, UR: 0.05 }
-  },
-  {
-    id: 'ur_god_summon',
-    name: '幻神限定召唤阵',
-    icon: '⚡',
-    description: '神级强力契约！高概率爆出 UR 青眼白龙/幻神卡',
-    gemCost: 300,
-    rates: { N: 0, R: 0.2, SR: 0.4, SSR: 0.25, UR: 0.15 }
+function performSummon(count = 1) {
+  const goldCost = count === 10 ? 9000 : 1000
+  if (gameStore.player.gold < goldCost && gameStore.player.gems < 900) return
+
+  if (gameStore.player.gold >= goldCost) {
+    gameStore.player.gold -= goldCost
+  } else {
+    gameStore.player.gems -= count === 10 ? 900 : 100
   }
-]
 
-function canSummon(option) {
-  if (option.goldCost && gameStore.player.gold < option.goldCost) return false
-  if (option.gemCost && gameStore.player.gems < option.gemCost) return false
-  return true
+  const drawn = []
+  for (let i = 0; i < count; i++) {
+    const rand = Math.random()
+    let rarity = 'R'
+    if (rand < 0.05) rarity = 'UR'
+    else if (rand < 0.2) rarity = 'SSR'
+    else if (rand < 0.5) rarity = 'SR'
+
+    // Guaranteed SR for 10th pull
+    if (count === 10 && i === 9 && (rarity === 'R' || rarity === 'N')) {
+      rarity = 'SR'
+    }
+
+    let pool = monstersData.filter(m => m.rarity === rarity)
+    if (pool.length === 0) pool = monstersData
+
+    const template = pool[Math.floor(Math.random() * pool.length)]
+    const newCard = createBattleMonster(template, 1)
+    gameStore.addCard(newCard)
+    drawn.push(newCard)
+  }
+
+  resultCards.value = drawn
+  gameStore.saveGameData()
 }
 
-function performSummon(option) {
-  if (option.goldCost) gameStore.player.gold -= option.goldCost
-  if (option.gemCost) gameStore.player.gems -= option.gemCost
+function performGodSummon() {
+  if (gameStore.player.gems < 300) return
+  gameStore.player.gems -= 300
 
-  // Determine rarity from rates
-  const rand = Math.random()
-  let cumulative = 0
-  let targetRarity = 'R'
-  for (const [rarity, rate] of Object.entries(option.rates)) {
-    cumulative += rate
-    if (rand <= cumulative) {
-      targetRarity = rarity
-      break
-    }
-  }
+  const godPool = monstersData.filter(m => m.rarity === 'UR' || m.rarity === 'SSR')
+  const template = godPool[Math.floor(Math.random() * godPool.length)] || monstersData[0]
 
-  // Filter monsters matching targetRarity
-  let pool = monstersData.filter(m => m.rarity === targetRarity)
-  if (pool.length === 0) pool = monstersData
-
-  const randomMonster = pool[Math.floor(Math.random() * pool.length)]
-  const newCard = createBattleMonster(randomMonster, 1)
-
+  const newCard = createBattleMonster(template, 5)
   gameStore.addCard(newCard)
-  resultMonster.value = newCard
+  resultCards.value = [newCard]
   gameStore.saveGameData()
 }
 
 function closeResult() {
-  resultMonster.value = null
+  resultCards.value = []
 }
 </script>
 
 <style scoped>
 .summon-panel {
   padding: 20px;
-  max-width: 900px;
+  max-width: 950px;
   margin: 0 auto;
 }
 
@@ -144,7 +157,7 @@ function closeResult() {
 
 .summon-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
 }
 
@@ -167,9 +180,12 @@ function closeResult() {
   box-shadow: 0 8px 25px rgba(243, 210, 96, 0.3);
 }
 
+.multi-pull { border-color: #00f0ff; }
+.god-pull { border-color: #c040ff; }
+
 .option-icon {
-  font-size: 52px;
-  margin-bottom: 10px;
+  font-size: 48px;
+  margin-bottom: 8px;
 }
 
 .option-name {
@@ -181,13 +197,13 @@ function closeResult() {
 .option-desc {
   font-size: 11px;
   color: #b0a8ba;
-  margin: 8px 0 12px;
+  margin: 6px 0 12px;
 }
 
 .option-cost {
   font-family: 'Orbitron', monospace;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ygo-gold);
   margin-bottom: 16px;
 }
@@ -201,37 +217,39 @@ function closeResult() {
   border-radius: 20px;
   cursor: pointer;
   width: 100%;
-  transition: all 0.2s;
 }
+
+.multi-btn { background: linear-gradient(135deg, #00f0ff, #0077ff); color: #000; }
+.god-btn { background: linear-gradient(135deg, #c040ff, #7e22ce); color: #fff; }
 
 .summon-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  background: #444;
-  color: #888;
+  background: #555;
+  color: #aaa;
 }
 
 .summon-result-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2000;
+  padding: 20px;
 }
 
 .summon-result-panel {
-  position: relative;
   background: linear-gradient(135deg, #1c142c, #0a0812);
   border: 2px solid var(--ygo-gold);
-  padding: 30px 40px;
+  padding: 30px;
   border-radius: 16px;
   text-align: center;
   box-shadow: 0 0 50px rgba(243, 210, 96, 0.7);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .result-title {
@@ -240,13 +258,24 @@ function closeResult() {
   margin-bottom: 20px;
 }
 
-.result-card-box {
-  margin: 15px 0;
-  transform: scale(1.2);
+.result-cards-grid {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.grid-card-item {
+  animation: cardFlip 0.5s ease-out;
+}
+
+@keyframes cardFlip {
+  0% { transform: scale(0.5) rotateY(90deg); opacity: 0; }
+  100% { transform: scale(1) rotateY(0deg); opacity: 1; }
 }
 
 .close-btn {
-  margin-top: 25px;
   padding: 12px 36px;
   background: linear-gradient(135deg, #f3d260, #8a6414);
   color: #000;

@@ -1,8 +1,7 @@
-const COUNTER_MAP = {
-  fire: 'wind',
-  wind: 'earth',
-  earth: 'water',
-  water: 'fire'
+const ATTRIBUTE_COUNTERS = {
+  fire: 'water',
+  light: 'dark',
+  earth: 'wind'
 }
 
 const EXODIA_PARTS = [
@@ -15,24 +14,20 @@ const EXODIA_PARTS = [
 
 export function calculateDamage(attacker, defender, multiplier = 1.0) {
   const baseDamage = attacker.atk * multiplier
-  // Divine monsters ignore 50% defense
   const defVal = attacker.attribute === 'divine' ? defender.def * 0.5 : defender.def
-  const finalDamage = Math.max(10, Math.floor(baseDamage - defVal))
+  const finalDamage = Math.max(1, Math.floor(baseDamage - defVal))
   return finalDamage
 }
 
 export function checkAttributeBonus(attackerAttr, defenderAttr) {
   if (attackerAttr === 'divine') {
-    return 0.25 // 神属性全局 +25% 增伤
+    return 0.25
   }
-  if (COUNTER_MAP[attackerAttr] === defenderAttr) {
-    return 0.3 // 属性单向克制，增伤 +30%
+  if (ATTRIBUTE_COUNTERS[attackerAttr] === defenderAttr) {
+    return 0.5
   }
-  if (COUNTER_MAP[defenderAttr] === attackerAttr) {
-    return -0.2 // 被反向克制，减伤 20%
-  }
-  if ((attackerAttr === 'light' && defenderAttr === 'dark') || (attackerAttr === 'dark' && defenderAttr === 'light')) {
-    return 0.5 // 光暗对克，增伤 +50%
+  if (ATTRIBUTE_COUNTERS[defenderAttr] === attackerAttr) {
+    return -0.5
   }
   return 0
 }
@@ -153,6 +148,14 @@ export function createBattleMonster(monsterTemplate, level = 1) {
   }
 }
 
+export function processTurn(battleState, skill, actorType) {
+  const state = { ...battleState }
+  if (actorType === 'player') {
+    state.playerEnergy = Math.max(0, state.playerEnergy - (skill?.energyCost || 0))
+  }
+  return state
+}
+
 export function checkBattleEndConditions(state) {
   // 1. Exodia Ultimate Assembly Victory Check
   const playerMonsterTemplateIds = (state.playerTeam || []).map(p => p.templateId || p.id)
@@ -179,6 +182,10 @@ export function checkBattleEndConditions(state) {
   }
 
   return null
+}
+
+export function checkBattleEnd(state) {
+  return checkBattleEndConditions(state)
 }
 
 export function recoverEnergy(currentEnergy, amount = 2, maxEnergy = 5) {

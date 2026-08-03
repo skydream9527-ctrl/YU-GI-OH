@@ -7,9 +7,12 @@
         <span class="player-name">{{ gameStore.player.name }}</span>
         <span class="player-level">Lv.{{ gameStore.player.level }}</span>
       </div>
-      <div class="player-resources">
-        <span class="res-item gold">💰 {{ gameStore.player.gold.toLocaleString() }}</span>
-        <span class="res-item gems">💎 {{ gameStore.player.gems.toLocaleString() }}</span>
+      <div class="header-right-actions">
+        <button class="ach-shortcut-btn" @click="showAchievements = true">🏆 决斗成就</button>
+        <div class="player-resources">
+          <span class="res-item gold">💰 {{ gameStore.player.gold.toLocaleString() }}</span>
+          <span class="res-item gems">💎 {{ gameStore.player.gems.toLocaleString() }}</span>
+        </div>
       </div>
     </header>
 
@@ -48,38 +51,46 @@
           <router-link to="/adventure" class="nav-card adventure">
             <div class="nav-card-icon">⚔️</div>
             <div class="nav-card-title">主线剧情关卡</div>
-            <div class="nav-card-desc">挑战九大暗黑关卡，获取稀有卡牌</div>
+            <div class="nav-card-desc">挑战暗黑关卡，获取稀有卡牌与金币</div>
           </router-link>
 
           <router-link to="/summon" class="nav-card summon">
             <div class="nav-card-icon">🔮</div>
-            <div class="nav-card-title">神能卡包召唤</div>
-            <div class="nav-card-desc">抽卡抽取 青眼白龙、黑魔导士 与 幻神卡</div>
+            <div class="nav-card-title">神能卡包召唤 (10x)</div>
+            <div class="nav-card-desc">十连抽获得 青眼白龙、黑魔导士 与 幻神卡</div>
           </router-link>
 
           <router-link to="/cards" class="nav-card cards">
             <div class="nav-card-icon">🎴</div>
-            <div class="nav-card-title">怪兽卡牌图鉴</div>
-            <div class="nav-card-desc">调整出战卡组，提升怪兽等级与进化</div>
+            <div class="nav-card-title">怪兽图鉴 & 圣光进化</div>
+            <div class="nav-card-desc">调整卡组，使怪兽升华进化</div>
           </router-link>
 
-          <router-link to="/settings" class="nav-card dungeon">
-            <div class="nav-card-icon">🏆</div>
-            <div class="nav-card-title">设置与存档管理</div>
-            <div class="nav-card-desc">调整音效、一键测试解锁或重置数据</div>
+          <router-link to="/dungeon/1" class="nav-card dungeon-nav">
+            <div class="nav-card-icon">🏰</div>
+            <div class="nav-card-title">暗黑地牢探索 (Roguelike)</div>
+            <div class="nav-card-desc">商店购物、随机事件、休息恢复与 Boss 试炼</div>
           </router-link>
         </div>
       </section>
     </main>
+
+    <!-- 成就 Modal -->
+    <AchievementsModal
+      v-if="showAchievements"
+      @close="showAchievements = false"
+    />
   </div>
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useGameStore } from '@/stores/gameStore.js'
 import Card from '@/components/Card.vue'
+import AchievementsModal from '@/components/AchievementsModal.vue'
 
 const gameStore = useGameStore()
+const showAchievements = ref(false)
 
 onMounted(() => {
   gameStore.initializeGame()
@@ -104,6 +115,23 @@ onMounted(() => {
   border-radius: 12px;
   box-shadow: 0 0 15px rgba(243, 210, 96, 0.2);
   margin-bottom: 25px;
+}
+
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ach-shortcut-btn {
+  padding: 6px 14px;
+  background: rgba(243, 210, 96, 0.15);
+  color: var(--ygo-gold-bright);
+  border: 1px solid var(--ygo-gold);
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .player-badge {
@@ -131,12 +159,12 @@ onMounted(() => {
 
 .player-resources {
   display: flex;
-  gap: 15px;
+  gap: 12px;
 }
 
 .res-item {
   font-family: 'Orbitron', monospace;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   background: rgba(0, 0, 0, 0.6);
   padding: 4px 10px;

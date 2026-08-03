@@ -1,9 +1,12 @@
 <template>
   <div class="cards-view">
     <header class="cards-header">
-      <h1>卡牌收藏</h1>
+      <div class="header-title-row">
+        <h1>🎴 怪兽卡牌图鉴 & 卡组</h1>
+        <button class="evo-btn-shortcut" @click="openEvolutionWithSelected">✨ 怪兽圣光进化</button>
+      </div>
       <div class="collection-stats">
-        收藏进度: {{ gameStore.cards.length }} / {{ totalMonsters }}
+        当前收藏进度: <span>{{ gameStore.cards.length }}</span> / {{ totalMonsters }} 张
       </div>
     </header>
 
@@ -19,19 +22,25 @@
     </div>
 
     <div class="cards-grid">
-      <Card
-        v-for="card in filteredCards"
-        :key="card.id"
-        :card="card"
-        @click="selectCard"
-      />
+      <div v-for="card in filteredCards" :key="card.id" class="card-item-wrapper">
+        <Card :card="card" @click="selectCard(card)" />
+        <button class="in-card-evo-btn" @click.stop="openEvolution(card)">✨ 进化</button>
+      </div>
     </div>
 
     <CardDetail
       v-if="selectedCard"
       :card="selectedCard"
       @close="selectedCard = null"
-      @evolve="handleEvolve"
+      @evolve="openEvolution(selectedCard)"
+    />
+
+    <!-- 进化 Modal -->
+    <EvolutionModal
+      v-if="showEvolutionModal && evolutionMonster"
+      :monster="evolutionMonster"
+      @close="showEvolutionModal = false"
+      @evolved="onMonsterEvolved"
     />
   </div>
 </template>
@@ -41,19 +50,23 @@ import { ref, computed, onMounted } from 'vue'
 import { useGameStore } from '@/stores/gameStore.js'
 import Card from '@/components/Card.vue'
 import CardDetail from '@/components/CardDetail.vue'
+import EvolutionModal from '@/components/EvolutionModal.vue'
 import monstersData from '@/data/monsters.json'
 
 const gameStore = useGameStore()
 
 const selectedCard = ref(null)
+const showEvolutionModal = ref(false)
+const evolutionMonster = ref(null)
+
 const currentFilter = ref('all')
 
 const filters = [
   { label: '全部', value: 'all' },
   { label: '龙族', value: 'dragon' },
-  { label: '精灵', value: 'elf' },
-  { label: '灵魂', value: 'spirit' },
-  { label: '鸟族', value: 'bird' }
+  { label: '魔法师', value: 'spellcaster' },
+  { label: '幻神兽', value: 'divine-beast' },
+  { label: '恶魔族', value: 'fiend' }
 ]
 
 const totalMonsters = computed(() => monstersData.length)
@@ -69,9 +82,19 @@ function selectCard(card) {
   selectedCard.value = card
 }
 
-function handleEvolve(card) {
-  // TODO: 跳转到进化页面或显示进化选项
+function openEvolution(card) {
+  evolutionMonster.value = card || gameStore.cards[0]
+  showEvolutionModal.value = true
   selectedCard.value = null
+}
+
+function openEvolutionWithSelected() {
+  evolutionMonster.value = gameStore.cards[0] || monstersData[0]
+  showEvolutionModal.value = true
+}
+
+function onMonsterEvolved() {
+  gameStore.initializeGame()
 }
 
 onMounted(() => {
@@ -82,43 +105,99 @@ onMounted(() => {
 <style scoped>
 .cards-view {
   padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 80px;
 }
 
 .cards-header {
   margin-bottom: 20px;
+  background: rgba(18, 14, 28, 0.95);
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--ygo-dark-gold);
+}
+
+.header-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .cards-header h1 {
-  margin-bottom: 10px;
+  font-size: 22px;
+  color: var(--ygo-gold-bright);
+}
+
+.evo-btn-shortcut {
+  padding: 8px 18px;
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #000;
+  font-weight: 900;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
 }
 
 .collection-stats {
-  font-size: 14px;
-  opacity: 0.8;
+  font-size: 13px;
+  color: #b0a8ba;
+  margin-top: 6px;
+}
+
+.collection-stats span {
+  color: var(--ygo-gold-bright);
+  font-family: 'Orbitron', monospace;
+  font-weight: bold;
 }
 
 .filter-bar {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+  flex-wrap: wrap;
 }
 
 .filter-bar button {
   padding: 8px 16px;
-  background: rgba(255,255,255,0.2);
-  color: white;
-  border: none;
-  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #aaa;
+  border: 1px solid var(--ygo-dark-gold);
+  border-radius: 20px;
   cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
 }
 
 .filter-bar button.active {
-  background: #3498db;
+  background: rgba(243, 210, 96, 0.2);
+  color: var(--ygo-gold-bright);
+  border-color: var(--ygo-gold-bright);
+  box-shadow: inset 0 0 8px rgba(243, 210, 96, 0.3);
 }
 
 .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 15px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card-item-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.in-card-evo-btn {
+  padding: 4px 12px;
+  font-size: 10px;
+  background: rgba(243, 210, 96, 0.2);
+  color: var(--ygo-gold);
+  border: 1px solid var(--ygo-gold);
+  border-radius: 10px;
+  cursor: pointer;
 }
 </style>
