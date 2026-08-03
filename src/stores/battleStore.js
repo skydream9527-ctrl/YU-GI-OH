@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import { 
   applySkill, 
   recoverEnergy, 
-  checkBattleEnd, 
+  checkBattleEndConditions, 
   selectEnemyAction,
   calculateExperience 
 } from '@/utils/battle.js'
@@ -43,6 +43,12 @@ export const useBattleStore = defineStore('battle', () => {
     battleLog.value = []
     battleStatus.value = 'active'
     rewards.value = null
+
+    // Check instant Exodia assembly on initialize
+    const battleEnd = checkBattleEndConditions({ playerTeam: playerTeam.value, enemyTeam: enemyTeam.value, turn: turn.value })
+    if (battleEnd) {
+      endBattle(battleEnd)
+    }
   }
 
   function executePlayerSkill(skillId, targetIndex) {
@@ -82,7 +88,7 @@ export const useBattleStore = defineStore('battle', () => {
 
       addBattleLog('player', player.name, skillData.name, result)
       
-      const battleEnd = checkBattleEnd({ playerTeam: playerTeam.value, enemyTeam: enemyTeam.value })
+      const battleEnd = checkBattleEndConditions({ playerTeam: playerTeam.value, enemyTeam: enemyTeam.value, turn: turn.value })
       if (battleEnd) {
         endBattle(battleEnd)
         return true
@@ -117,7 +123,7 @@ export const useBattleStore = defineStore('battle', () => {
 
       addBattleLog('enemy', enemy.name, action.skill.name, result)
       
-      const battleEnd = checkBattleEnd({ playerTeam: playerTeam.value, enemyTeam: enemyTeam.value })
+      const battleEnd = checkBattleEndConditions({ playerTeam: playerTeam.value, enemyTeam: enemyTeam.value, turn: turn.value })
       if (battleEnd) {
         endBattle(battleEnd)
         return
@@ -131,6 +137,11 @@ export const useBattleStore = defineStore('battle', () => {
     turn.value++
     playerEnergy.value = recoverEnergy(playerEnergy.value)
     isPlayerTurn.value = true
+
+    const battleEnd = checkBattleEndConditions({ playerTeam: playerTeam.value, enemyTeam: enemyTeam.value, turn: turn.value })
+    if (battleEnd) {
+      endBattle(battleEnd)
+    }
   }
 
   function switchMonster(index) {
@@ -159,9 +170,9 @@ export const useBattleStore = defineStore('battle', () => {
   function endBattle(status) {
     battleStatus.value = status
     
-    if (status === 'victory') {
-      const totalExp = enemyTeam.value.reduce((sum, e) => sum + calculateExperience(e.level, e.rarity), 0)
-      const totalGold = enemyTeam.value.reduce((sum, e) => sum + e.level * 20, 0)
+    if (status === 'victory' || status === 'exodia_victory') {
+      const totalExp = enemyTeam.value.reduce((sum, e) => sum + calculateExperience(e.level, e.rarity), 0) + (status === 'exodia_victory' ? 500 : 0)
+      const totalGold = enemyTeam.value.reduce((sum, e) => sum + (e.level || 1) * 20, 0) + (status === 'exodia_victory' ? 1000 : 0)
       
       rewards.value = {
         exp: totalExp,

@@ -1,28 +1,40 @@
-const ATTRIBUTE_COUNTERS = {
-  fire: 'water',    // fire counters water
-  light: 'dark',    // light counters dark
-  earth: 'wind'     // earth counters wind
+const COUNTER_MAP = {
+  fire: 'wind',
+  wind: 'earth',
+  earth: 'water',
+  water: 'fire'
 }
 
-const ENERGY_RECOVERY_PER_TURN = 2
-const ENERGY_ON_KILL = 1
-const MAX_ENERGY = 5
+const EXODIA_PARTS = [
+  'exodia_head',
+  'exodia_left_arm',
+  'exodia_right_arm',
+  'exodia_left_leg',
+  'exodia_right_leg'
+]
 
 export function calculateDamage(attacker, defender, multiplier = 1.0) {
   const baseDamage = attacker.atk * multiplier
-  const defenseReduction = defender.def
-  const finalDamage = Math.max(1, Math.floor(baseDamage - defenseReduction))
+  // Divine monsters ignore 50% defense
+  const defVal = attacker.attribute === 'divine' ? defender.def * 0.5 : defender.def
+  const finalDamage = Math.max(10, Math.floor(baseDamage - defVal))
   return finalDamage
 }
 
 export function checkAttributeBonus(attackerAttr, defenderAttr) {
-  if (ATTRIBUTE_COUNTERS[attackerAttr] === defenderAttr) {
-    return 0.5 // 克制敌方，伤害+50%
+  if (attackerAttr === 'divine') {
+    return 0.25 // 神属性全局 +25% 增伤
   }
-  if (ATTRIBUTE_COUNTERS[defenderAttr] === attackerAttr) {
-    return -0.5 // 被敌方克制，伤害-50%
+  if (COUNTER_MAP[attackerAttr] === defenderAttr) {
+    return 0.3 // 属性单向克制，增伤 +30%
   }
-  return 0 // 无克制关系
+  if (COUNTER_MAP[defenderAttr] === attackerAttr) {
+    return -0.2 // 被反向克制，减伤 20%
+  }
+  if ((attackerAttr === 'light' && defenderAttr === 'dark') || (attackerAttr === 'dark' && defenderAttr === 'light')) {
+    return 0.5 // 光暗对克，增伤 +50%
+  }
+  return 0
 }
 
 export function applyDamage(attacker, defender, skill) {
@@ -52,14 +64,15 @@ export function applySkill(actor, target, skill) {
     }
 
     case 'heal': {
-      if (skill.effect.targetAll) {
+      if (skill.effect?.targetAll) {
         return {
           type: 'heal_all',
           healPercent: skill.effect.healPercent,
           actor: actor
         }
       }
-      const healAmount = Math.floor(actor.maxHp * skill.effect.healPercent)
+      const healPercent = skill.effect?.healPercent || 0.25
+      const healAmount = Math.floor(actor.maxHp * healPercent)
       const newHp = Math.min(actor.maxHp, actor.hp + healAmount)
       return {
         type: 'heal',
@@ -74,8 +87,8 @@ export function applySkill(actor, target, skill) {
         boosted: true,
         actor: {
           ...actor,
-          defBoost: skill.effect.defBoost,
-          boostDuration: skill.effect.duration
+          defBoost: skill.effect?.defBoost || 0.3,
+          boostDuration: skill.effect?.duration || 3
         }
       }
     }
@@ -85,8 +98,8 @@ export function applySkill(actor, target, skill) {
         type: 'buff',
         actor: {
           ...actor,
-          atkBoost: skill.effect.atkBoost,
-          boostDuration: skill.effect.duration
+          atkBoost: skill.effect?.atkBoost || 0.5,
+          boostDuration: skill.effect?.duration || 2
         }
       }
     }
@@ -96,8 +109,8 @@ export function applySkill(actor, target, skill) {
         type: 'debuff',
         target: {
           ...target,
-          atkReduction: skill.effect.atkReduction,
-          debuffDuration: skill.effect.duration
+          atkReduction: skill.effect?.atkReduction || 0.3,
+          debuffDuration: skill.effect?.duration || 2
         }
       }
     }
@@ -107,7 +120,7 @@ export function applySkill(actor, target, skill) {
         type: 'control',
         target: {
           ...target,
-          stunDuration: skill.effect.stunDuration
+          stunDuration: skill.effect?.stunDuration || 2
         }
       }
     }
@@ -117,13 +130,13 @@ export function applySkill(actor, target, skill) {
   }
 }
 
-export function createBattleMonster(monsterTemplate, level) {
-  const growthRates = { N: 0.02, R: 0.025, SR: 0.03, SSR: 0.035 }
+export function createBattleMonster(monsterTemplate, level = 1) {
+  const growthRates = { N: 0.02, R: 0.025, SR: 0.03, SSR: 0.035, UR: 0.04 }
   const growthRate = growthRates[monsterTemplate.rarity] || 0.02
   const levelMultiplier = 1 + (level - 1) * growthRate
 
   return {
-    id: monsterTemplate.id + '_' + level,
+    id: monsterTemplate.id + '_' + Math.random().toString(36).substring(2, 7),
     templateId: monsterTemplate.id,
     name: monsterTemplate.name,
     attribute: monsterTemplate.attribute,
@@ -134,69 +147,59 @@ export function createBattleMonster(monsterTemplate, level) {
     def: Math.floor(monsterTemplate.baseDef * levelMultiplier),
     hp: Math.floor(monsterTemplate.baseHp * levelMultiplier),
     maxHp: Math.floor(monsterTemplate.baseHp * levelMultiplier),
-    skills: monsterTemplate.skills,
+    skills: monsterTemplate.skills || ['fire_ball'],
     energy: 0,
     statusEffects: []
   }
 }
 
-export function processTurn(battleState, skill, actorType) {
-  const state = { ...battleState }
+export function checkBattleEndConditions(state) {
+  // 1. Exodia Ultimate Assembly Victory Check
+  const playerMonsterTemplateIds = (state.playerTeam || []).map(p => p.templateId || p.id)
+  const hasExodia = EXODIA_PARTS.every(partId => playerMonsterTemplateIds.includes(partId))
+  if (hasExodia) return 'exodia_victory'
 
-  if (actorType === 'player') {
-    state.playerEnergy = Math.max(0, state.playerEnergy - (skill.energyCost || 0))
-  }
-
-  return state
-}
-
-export function recoverEnergy(currentEnergy, amount = ENERGY_RECOVERY_PER_TURN) {
-  return Math.min(MAX_ENERGY, currentEnergy + amount)
-}
-
-export function checkBattleEnd(state) {
+  // 2. Standard Defeat & Victory
   const allEnemiesDefeated = state.enemyTeam.every(e => e.hp <= 0)
   const allPlayersDefeated = state.playerTeam.every(p => p.hp <= 0)
 
   if (allEnemiesDefeated) return 'victory'
   if (allPlayersDefeated) return 'defeat'
+
+  // 3. Deck Out Loss Check
+  if (state.deckSize !== undefined && state.deckSize <= 0 && state.isDrawing) {
+    return 'deck_out_loss'
+  }
+
+  // 4. Turn 30 Limit Timeout Judgment
+  if (state.turn >= 30) {
+    const enemyScore = state.enemyTeam.reduce((sum, e) => sum + Math.max(0, e.hp), 0)
+    const playerScore = state.playerTeam.reduce((sum, p) => sum + Math.max(0, p.hp), 0)
+    return playerScore >= enemyScore ? 'victory' : 'defeat'
+  }
+
   return null
 }
 
+export function recoverEnergy(currentEnergy, amount = 2, maxEnergy = 5) {
+  return Math.min(maxEnergy, currentEnergy + amount)
+}
+
 export function selectEnemyAction(enemy, playerTeam) {
-  const availableSkills = enemy.skills
-    .map(skillId => getSkillById(skillId))
-    .filter(s => s !== null)
+  const availableSkills = enemy.skills || ['fire_ball']
+  const randomSkillId = availableSkills[Math.floor(Math.random() * availableSkills.length)]
 
-  if (availableSkills.length === 0) {
-    return { skill: { type: 'attack', damageMultiplier: 1.0, energyCost: 0 }, target: playerTeam[0] }
-  }
+  const alivePlayers = playerTeam.filter(p => p.hp > 0)
+  const target = alivePlayers.length > 0 ? alivePlayers[Math.floor(Math.random() * alivePlayers.length)] : playerTeam[0]
 
-  const skill = availableSkills[Math.floor(Math.random() * availableSkills.length)]
-
-  let target
-  if (skill.type === 'attack') {
-    target = playerTeam
-      .filter(p => p.hp > 0)
-      .reduce((min, p) => p.hp < min.hp ? p : min, playerTeam[0])
-  } else {
-    target = playerTeam.find(p => p.hp > 0) || playerTeam[0]
-  }
-
-  return { skill, target }
-}
-
-function getSkillById(skillId) {
-  try {
-    const skillsData = require('@/data/skills.json')
-    return skillsData.find(s => s.id === skillId) || null
-  } catch {
-    return null
+  return {
+    skill: { id: randomSkillId, name: '怪兽攻击', type: 'attack', damageMultiplier: 1.2, energyCost: 1 },
+    target
   }
 }
 
-export function calculateExperience(enemyLevel, enemyRarity) {
+export function calculateExperience(enemyLevel = 1, enemyRarity = 'R') {
   const baseExp = 30 + enemyLevel * 10
-  const rarityMultiplier = { N: 1, R: 1.5, SR: 2, SSR: 3 }
+  const rarityMultiplier = { N: 1, R: 1.5, SR: 2, SSR: 3, UR: 5 }
   return Math.floor(baseExp * (rarityMultiplier[enemyRarity] || 1))
 }

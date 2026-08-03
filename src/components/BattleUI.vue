@@ -83,8 +83,34 @@
       </div>
     </div>
 
-    <!-- 胜利/失败 结算弹窗 -->
-    <div v-if="battleStore.battleStatus !== 'active' && battleStore.battleStatus !== 'idle'" class="battle-result-overlay">
+    <!-- 埃及使者 Exodia 终极胜利全屏弹窗 -->
+    <div v-if="battleStore.battleStatus === 'exodia_victory'" class="battle-result-overlay exodia-theme">
+      <div class="battle-result-panel exodia-panel">
+        <div class="god-rays"></div>
+        <h2 class="exodia-gold-title">🔥 黑暗游戏 · 终极秒杀胜利！ 🔥</h2>
+        <div class="exodia-five-parts">
+          <div class="part-badge">集齐 5 张封印部件</div>
+          <div class="parts-row">
+            <span>🖐️ 封印左手</span>
+            <span>🦶 封印左脚</span>
+            <span>👑 埃及使者</span>
+            <span>🦶 封印右脚</span>
+            <span>🖐️ 封印右手</span>
+          </div>
+        </div>
+        <p class="exodia-desc">【被封印的埃及使者】神威显现！直接获得判定胜利！</p>
+        <div v-if="battleStore.rewards" class="rewards">
+          <p>🎖️ 埃及使者超越经验: +{{ battleStore.rewards.exp }}</p>
+          <p>💰 终极决斗金币: +{{ battleStore.rewards.gold }}</p>
+        </div>
+        <button class="action-btn exodia-btn" @click="finishBattle">
+          收下终极战果并返回
+        </button>
+      </div>
+    </div>
+
+    <!-- 常规 胜利/失败 结算弹窗 -->
+    <div v-else-if="battleStore.battleStatus !== 'active' && battleStore.battleStatus !== 'idle'" class="battle-result-overlay">
       <div class="battle-result-panel" :class="battleStore.battleStatus">
         <h2>{{ battleStore.battleStatus === 'victory' ? '🏆 决斗胜利 VICTORY!' : '☠️ 决斗失败 DEFEAT...' }}</h2>
         <div v-if="battleStore.rewards" class="rewards">
@@ -162,7 +188,7 @@ function switchToMonster(index) {
 }
 
 function finishBattle() {
-  if (battleStore.battleStatus === 'victory') {
+  if (battleStore.battleStatus === 'victory' || battleStore.battleStatus === 'exodia_victory') {
     battleStore.collectRewards()
   }
   emit('finish')
@@ -253,17 +279,10 @@ function finishBattle() {
   cursor: not-allowed;
 }
 
-.monster-slot.enemy {
-  border-color: #ff4d4d;
-}
+.monster-slot.enemy { border-color: #ff4d4d; }
+.monster-slot.player { border-color: #00f0ff; }
 
-.monster-slot.player {
-  border-color: #00f0ff;
-}
-
-.avatar-icon {
-  font-size: 36px;
-}
+.avatar-icon { font-size: 36px; }
 
 .monster-name {
   font-weight: bold;
@@ -392,6 +411,45 @@ function finishBattle() {
   box-shadow: 0 0 40px rgba(243, 210, 96, 0.5);
 }
 
+.exodia-panel {
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 60px rgba(255, 215, 0, 0.8);
+}
+
+.exodia-gold-title {
+  font-size: 24px;
+  color: #fff2a1;
+  text-shadow: 0 0 20px #ffd700;
+}
+
+.exodia-five-parts {
+  margin: 15px 0;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  border: 1px dashed #ffd700;
+}
+
+.part-badge {
+  font-size: 12px;
+  color: #ffd700;
+  margin-bottom: 8px;
+}
+
+.parts-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  font-size: 12px;
+  color: #fff;
+}
+
+.exodia-desc {
+  font-size: 13px;
+  color: #00f0ff;
+  margin-bottom: 15px;
+}
+
 .action-btn {
   margin-top: 20px;
   padding: 12px 30px;
@@ -402,6 +460,11 @@ function finishBattle() {
   border: none;
   border-radius: 20px;
   cursor: pointer;
+}
+
+.exodia-btn {
+  background: linear-gradient(135deg, #ffd700, #ff8800);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
 }
 
 .battle-log {

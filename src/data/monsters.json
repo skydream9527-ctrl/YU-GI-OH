@@ -1,17 +1,5 @@
 [
   {
-    "id": "dragon_001",
-    "name": "蓝眼幼龙",
-    "attribute": "light",
-    "race": "dragon",
-    "rarity": "R",
-    "baseAtk": 1500,
-    "baseDef": 1200,
-    "baseHp": 2000,
-    "skills": ["fire_breath", "dragon_shield"],
-    "evolutionTree": "blue_dragon_tree"
-  },
-  {
     "id": "blue_eyes_white_dragon",
     "name": "青眼白龙",
     "attribute": "light",
@@ -94,6 +82,78 @@
     "baseHp": 6000,
     "skills": ["blaze_cannon", "god_phoenix"],
     "evolutionTree": "god_tree"
+  },
+  {
+    "id": "exodia_head",
+    "name": "被封印的埃及使者",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "baseAtk": 1000,
+    "baseDef": 1000,
+    "baseHp": 1500,
+    "skills": ["dark_magic_attack"],
+    "evolutionTree": "exodia_tree"
+  },
+  {
+    "id": "exodia_left_arm",
+    "name": "封印者的左手",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "baseAtk": 200,
+    "baseDef": 300,
+    "baseHp": 800,
+    "skills": ["shadow_strike"],
+    "evolutionTree": "exodia_tree"
+  },
+  {
+    "id": "exodia_right_arm",
+    "name": "封印者的右手",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "baseAtk": 200,
+    "baseDef": 300,
+    "baseHp": 800,
+    "skills": ["shadow_strike"],
+    "evolutionTree": "exodia_tree"
+  },
+  {
+    "id": "exodia_left_leg",
+    "name": "封印者的左脚",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "baseAtk": 200,
+    "baseDef": 300,
+    "baseHp": 800,
+    "skills": ["shadow_strike"],
+    "evolutionTree": "exodia_tree"
+  },
+  {
+    "id": "exodia_right_leg",
+    "name": "封印者的右脚",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "baseAtk": 200,
+    "baseDef": 300,
+    "baseHp": 800,
+    "skills": ["shadow_strike"],
+    "evolutionTree": "exodia_tree"
+  },
+  {
+    "id": "dragon_001",
+    "name": "蓝眼幼龙",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1500,
+    "baseDef": 1200,
+    "baseHp": 2000,
+    "skills": ["fire_breath", "dragon_shield"],
+    "evolutionTree": "blue_dragon_tree"
   },
   {
     "id": "dragon_002",

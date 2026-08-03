@@ -1,0 +1,97 @@
+[
+  {
+    "id": "exodia_head",
+    "name": "被封印的埃及使者",
+    "type": "exodia",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "description": "【埃及使者首脑】集齐全部5张封印部件即可直接获得【黑暗游戏·终极胜利】！"
+  },
+  {
+    "id": "exodia_left_arm",
+    "name": "封印者的左手",
+    "type": "exodia",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "description": "【埃及使者左手】封印着毁灭神力的左臂。"
+  },
+  {
+    "id": "exodia_right_arm",
+    "name": "封印者的右手",
+    "type": "exodia",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "description": "【埃及使者右手】封印着毁灭神力的右臂。"
+  },
+  {
+    "id": "exodia_left_leg",
+    "name": "封印者的左脚",
+    "type": "exodia",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "description": "【埃及使者左脚】封印着毁灭神力的左腿。"
+  },
+  {
+    "id": "exodia_right_leg",
+    "name": "封印者的右脚",
+    "type": "exodia",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "description": "【埃及使者右脚】封印着毁灭神力的右腿。"
+  },
+  {
+    "id": "spell_pot_of_greed",
+    "name": "强欲之壶",
+    "type": "spell",
+    "category": "normal",
+    "rarity": "SR",
+    "energyCost": 1,
+    "effect": { "drawCards": 2 },
+    "description": "【通常魔法】立即从卡组中抽取2张卡牌。"
+  },
+  {
+    "id": "spell_raigeki",
+    "name": "雷击",
+    "type": "spell",
+    "category": "normal",
+    "rarity": "SSR",
+    "energyCost": 3,
+    "effect": { "damageAllEnemies": 2000 },
+    "description": "【通常魔法】降下天雷，对敌方全体造成2000点毁灭雷击伤害！"
+  },
+  {
+    "id": "spell_swords_of_revealing_light",
+    "name": "光之护封剑",
+    "type": "spell",
+    "category": "continuous",
+    "rarity": "SR",
+    "energyCost": 2,
+    "effect": { "stunDuration": 3 },
+    "description": "【永续魔法】神圣剑阵使敌方全体3回合无法发动攻击。"
+  },
+  {
+    "id": "trap_mirror_force",
+    "name": "神圣防护罩 -反射镜力-",
+    "type": "trap",
+    "category": "counter",
+    "rarity": "UR",
+    "energyCost": 1,
+    "effect": { "reflectDamagePercent": 0.5, "negateAttack": true },
+    "description": "【反击陷阱】敌方攻击时发动，完全无效化攻击并反弹50%伤害。"
+  },
+  {
+    "id": "trap_monster_reborn",
+    "name": "死者苏生",
+    "type": "trap",
+    "category": "counter",
+    "rarity": "SSR",
+    "energyCost": 2,
+    "effect": { "revivePercent": 0.6 },
+    "description": "【反击陷阱】怪兽阵亡时触发，复活该怪兽并恢复60%生命值。"
+  }
+]
