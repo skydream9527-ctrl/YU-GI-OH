@@ -1,77 +1,115 @@
 [
   {
+    "id": "horakhty_creator",
+    "name": "光创神·哈拉克提",
+    "attribute": "divine",
+    "race": "divine-beast",
+    "rarity": "LR",
+    "baseAtk": 5000,
+    "baseDef": 5000,
+    "baseHp": 8000,
+    "skills": [
+      "god_fist",
+      "god_phoenix"
+    ]
+  },
+  {
+    "id": "five_headed_dragon",
+    "name": "五头神龙",
+    "attribute": "dark",
+    "race": "dragon",
+    "rarity": "LR",
+    "baseAtk": 5000,
+    "baseDef": 5000,
+    "baseHp": 7500,
+    "skills": [
+      "burst_stream",
+      "fire_breath"
+    ]
+  },
+  {
     "id": "blue_eyes_ultimate_dragon",
     "name": "青眼究极龙",
     "attribute": "light",
     "race": "dragon",
-    "rarity": "UR",
+    "rarity": "LR",
     "baseAtk": 4500,
     "baseDef": 3800,
-    "baseHp": 6000,
-    "skills": ["burst_stream", "thunder_force"],
-    "isFusion": true,
-    "fusionMaterials": ["blue_eyes_white_dragon", "blue_eyes_white_dragon", "blue_eyes_white_dragon"]
+    "baseHp": 6500,
+    "skills": [
+      "burst_stream",
+      "thunder_force"
+    ]
   },
   {
     "id": "red_eyes_dark_dragoon",
-    "name": "超魔导龙骑士·黑魔导真红眼",
+    "name": "超魔导龙骑士",
     "attribute": "dark",
     "race": "spellcaster",
-    "rarity": "UR",
+    "rarity": "LR",
     "baseAtk": 3000,
     "baseDef": 2500,
     "baseHp": 4500,
-    "skills": ["dark_magic_attack", "inferno_fire_blast"],
-    "isFusion": true,
-    "fusionMaterials": ["dark_magician", "red_eyes_black_dragon"]
+    "skills": [
+      "dark_magic_attack",
+      "inferno_fire_blast"
+    ]
   },
   {
-    "id": "blue_eyes_white_dragon",
-    "name": "青眼白龙",
+    "id": "cyber_end_dragon",
+    "name": "电子终结龙",
     "attribute": "light",
     "race": "dragon",
-    "rarity": "UR",
-    "baseAtk": 3000,
-    "baseDef": 2500,
-    "baseHp": 4000,
-    "skills": ["burst_stream", "dragon_shield"],
-    "evolutionTree": "blue_dragon_tree"
+    "rarity": "LR",
+    "baseAtk": 4000,
+    "baseDef": 2800,
+    "baseHp": 6000,
+    "skills": [
+      "burst_stream",
+      "lightning_bolt"
+    ]
   },
   {
-    "id": "dark_magician",
-    "name": "黑魔导士",
-    "attribute": "dark",
-    "race": "spellcaster",
-    "rarity": "UR",
-    "baseAtk": 2500,
-    "baseDef": 2100,
-    "baseHp": 3500,
-    "skills": ["dark_magic_attack", "magic_curtain"],
-    "evolutionTree": "magician_tree"
+    "id": "dragon_master_knight",
+    "name": "究极龙骑士",
+    "attribute": "light",
+    "race": "warrior",
+    "rarity": "LR",
+    "baseAtk": 5000,
+    "baseDef": 5000,
+    "baseHp": 7500,
+    "skills": [
+      "burst_stream",
+      "god_fist"
+    ]
   },
   {
-    "id": "red_eyes_black_dragon",
-    "name": "真红眼黑龙",
-    "attribute": "dark",
+    "id": "chthonian_emperor_dragon",
+    "name": "狱炎帝龙",
+    "attribute": "fire",
     "race": "dragon",
-    "rarity": "SSR",
-    "baseAtk": 2400,
-    "baseDef": 2000,
-    "baseHp": 3200,
-    "skills": ["inferno_fire_blast", "dragon_roar"],
-    "evolutionTree": "red_dragon_tree"
+    "rarity": "LR",
+    "baseAtk": 3800,
+    "baseDef": 3000,
+    "baseHp": 5800,
+    "skills": [
+      "inferno_fire_blast",
+      "flame_armor"
+    ]
   },
   {
-    "id": "kuriboh",
-    "name": "栗子球",
+    "id": "armityle_phantom_chaos",
+    "name": "混沌幻魔·阿米泰尔",
     "attribute": "dark",
     "race": "fiend",
-    "rarity": "SR",
-    "baseAtk": 300,
-    "baseDef": 200,
-    "baseHp": 1200,
-    "skills": ["kuriboh_shield", "multiply"],
-    "evolutionTree": "kuriboh_tree"
+    "rarity": "LR",
+    "baseAtk": 10000,
+    "baseDef": 0,
+    "baseHp": 7000,
+    "skills": [
+      "shadow_strike",
+      "dark_vision"
+    ]
   },
   {
     "id": "slifer_sky_dragon",
@@ -82,8 +120,10 @@
     "baseAtk": 4000,
     "baseDef": 4000,
     "baseHp": 5000,
-    "skills": ["thunder_force", "second_mouth"],
-    "evolutionTree": "god_tree"
+    "skills": [
+      "thunder_force",
+      "second_mouth"
+    ]
   },
   {
     "id": "obelisk_tormentor",
@@ -94,8 +134,10 @@
     "baseAtk": 4000,
     "baseDef": 4000,
     "baseHp": 5500,
-    "skills": ["god_fist", "soul_energy_max"],
-    "evolutionTree": "god_tree"
+    "skills": [
+      "god_fist",
+      "soul_energy_max"
+    ]
   },
   {
     "id": "winged_dragon_ra",
@@ -106,8 +148,108 @@
     "baseAtk": 4500,
     "baseDef": 4500,
     "baseHp": 6000,
-    "skills": ["blaze_cannon", "god_phoenix"],
-    "evolutionTree": "god_tree"
+    "skills": [
+      "blaze_cannon",
+      "god_phoenix"
+    ]
+  },
+  {
+    "id": "blue_eyes_white_dragon",
+    "name": "青眼白龙",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "UR",
+    "baseAtk": 3000,
+    "baseDef": 2500,
+    "baseHp": 4000,
+    "skills": [
+      "burst_stream",
+      "dragon_shield"
+    ]
+  },
+  {
+    "id": "dark_magician",
+    "name": "黑魔导士",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "UR",
+    "baseAtk": 2500,
+    "baseDef": 2100,
+    "baseHp": 3500,
+    "skills": [
+      "dark_magic_attack",
+      "magic_curtain"
+    ]
+  },
+  {
+    "id": "chaos_emperor_dragon",
+    "name": "混沌帝龙-终焉之使者",
+    "attribute": "dark",
+    "race": "dragon",
+    "rarity": "UR",
+    "baseAtk": 3000,
+    "baseDef": 2500,
+    "baseHp": 4200,
+    "skills": [
+      "inferno_fire_blast",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "black_luster_soldier",
+    "name": "混沌战士",
+    "attribute": "light",
+    "race": "warrior",
+    "rarity": "UR",
+    "baseAtk": 3000,
+    "baseDef": 2500,
+    "baseHp": 4000,
+    "skills": [
+      "god_fist",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "stardust_dragon",
+    "name": "星尘龙",
+    "attribute": "wind",
+    "race": "dragon",
+    "rarity": "UR",
+    "baseAtk": 2500,
+    "baseDef": 2000,
+    "baseHp": 3800,
+    "skills": [
+      "wind_speed",
+      "burst_stream"
+    ]
+  },
+  {
+    "id": "red_dragon_archfiend",
+    "name": "真红魔龙",
+    "attribute": "dark",
+    "race": "dragon",
+    "rarity": "UR",
+    "baseAtk": 3000,
+    "baseDef": 2000,
+    "baseHp": 4000,
+    "skills": [
+      "inferno_fire_blast",
+      "god_fist"
+    ]
+  },
+  {
+    "id": "black_rose_dragon",
+    "name": "黑蔷薇龙",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "UR",
+    "baseAtk": 2400,
+    "baseDef": 1800,
+    "baseHp": 3500,
+    "skills": [
+      "flame_armor",
+      "fire_breath"
+    ]
   },
   {
     "id": "exodia_head",
@@ -118,8 +260,9 @@
     "baseAtk": 1000,
     "baseDef": 1000,
     "baseHp": 1500,
-    "skills": ["dark_magic_attack"],
-    "evolutionTree": "exodia_tree"
+    "skills": [
+      "dark_magic_attack"
+    ]
   },
   {
     "id": "exodia_left_arm",
@@ -130,8 +273,9 @@
     "baseAtk": 200,
     "baseDef": 300,
     "baseHp": 800,
-    "skills": ["shadow_strike"],
-    "evolutionTree": "exodia_tree"
+    "skills": [
+      "shadow_strike"
+    ]
   },
   {
     "id": "exodia_right_arm",
@@ -142,8 +286,9 @@
     "baseAtk": 200,
     "baseDef": 300,
     "baseHp": 800,
-    "skills": ["shadow_strike"],
-    "evolutionTree": "exodia_tree"
+    "skills": [
+      "shadow_strike"
+    ]
   },
   {
     "id": "exodia_left_leg",
@@ -154,8 +299,9 @@
     "baseAtk": 200,
     "baseDef": 300,
     "baseHp": 800,
-    "skills": ["shadow_strike"],
-    "evolutionTree": "exodia_tree"
+    "skills": [
+      "shadow_strike"
+    ]
   },
   {
     "id": "exodia_right_leg",
@@ -166,79 +312,1086 @@
     "baseAtk": 200,
     "baseDef": 300,
     "baseHp": 800,
-    "skills": ["shadow_strike"],
-    "evolutionTree": "exodia_tree"
+    "skills": [
+      "shadow_strike"
+    ]
   },
   {
-    "id": "dragon_001",
-    "name": "蓝眼幼龙",
+    "id": "monster_idx_24",
+    "name": "真红眼黑龙 · Phase 2",
+    "attribute": "dark",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 2500,
+    "baseDef": 2080,
+    "baseHp": 3400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_25",
+    "name": "黑魔导女孩 · Phase 2",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "SR",
+    "baseAtk": 2100,
+    "baseDef": 1780,
+    "baseHp": 3000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_26",
+    "name": "恶魔之召唤 · Phase 2",
+    "attribute": "dark",
+    "race": "demon",
+    "rarity": "SSR",
+    "baseAtk": 2600,
+    "baseDef": 1280,
+    "baseHp": 3200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_27",
+    "name": "人造人-念力震慑者 · Phase 2",
+    "attribute": "dark",
+    "race": "spirit",
+    "rarity": "SSR",
+    "baseAtk": 2500,
+    "baseDef": 1580,
+    "baseHp": 3300,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_28",
+    "name": "龙破坏之剑士 · Phase 2",
+    "attribute": "earth",
+    "race": "warrior",
+    "rarity": "SSR",
+    "baseAtk": 2700,
+    "baseDef": 2380,
+    "baseHp": 3700,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_29",
+    "name": "电子龙 · Phase 2",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 2200,
+    "baseDef": 1680,
+    "baseHp": 3200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_30",
+    "name": "沉默魔导士 · Phase 2",
+    "attribute": "light",
+    "race": "spellcaster",
+    "rarity": "SSR",
+    "baseAtk": 2400,
+    "baseDef": 2080,
+    "baseHp": 3400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_31",
+    "name": "炎帝蓝龙 · Phase 2",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 3600,
+    "baseDef": 2880,
+    "baseHp": 5200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_32",
+    "name": "冰霜帝王 · Phase 2",
+    "attribute": "water",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 3300,
+    "baseDef": 2680,
+    "baseHp": 5000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_33",
+    "name": "栗子球 · Phase 2",
+    "attribute": "dark",
+    "race": "fiend",
+    "rarity": "SR",
+    "baseAtk": 400,
+    "baseDef": 280,
+    "baseHp": 1400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_34",
+    "name": "蓝眼幼龙 · Phase 2",
     "attribute": "light",
     "race": "dragon",
     "rarity": "R",
-    "baseAtk": 1500,
-    "baseDef": 1200,
-    "baseHp": 2000,
-    "skills": ["fire_breath", "dragon_shield"],
-    "evolutionTree": "blue_dragon_tree"
+    "baseAtk": 1600,
+    "baseDef": 1280,
+    "baseHp": 2200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
   },
   {
-    "id": "dragon_002",
-    "name": "火焰幼龙",
+    "id": "monster_idx_35",
+    "name": "火焰幼龙 · Phase 2",
     "attribute": "fire",
     "race": "dragon",
     "rarity": "R",
-    "baseAtk": 1400,
-    "baseDef": 1000,
-    "baseHp": 1800,
-    "skills": ["fire_breath", "flame_armor"],
-    "evolutionTree": "fire_dragon_tree"
+    "baseAtk": 1500,
+    "baseDef": 1080,
+    "baseHp": 2000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
   },
   {
-    "id": "elf_001",
-    "name": "树人守卫",
+    "id": "monster_idx_36",
+    "name": "树人守卫 · Phase 2",
     "attribute": "earth",
     "race": "elf",
     "rarity": "R",
-    "baseAtk": 1000,
-    "baseDef": 1500,
-    "baseHp": 2500,
-    "skills": ["root_bind", "nature_heal"],
-    "evolutionTree": "tree_elf_tree"
+    "baseAtk": 1100,
+    "baseDef": 1580,
+    "baseHp": 2700,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
   },
   {
-    "id": "shadow_001",
-    "name": "暗影精灵",
+    "id": "monster_idx_37",
+    "name": "暗影精灵 · Phase 2",
     "attribute": "dark",
     "race": "spirit",
     "rarity": "R",
-    "baseAtk": 1200,
-    "baseDef": 800,
-    "baseHp": 1500,
-    "skills": ["shadow_strike", "dark_vision"],
-    "evolutionTree": "shadow_tree"
+    "baseAtk": 1300,
+    "baseDef": 880,
+    "baseHp": 1700,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
   },
   {
-    "id": "thunder_001",
-    "name": "雷鸟",
+    "id": "monster_idx_38",
+    "name": "雷鸟 · Phase 2",
     "attribute": "wind",
     "race": "bird",
     "rarity": "R",
-    "baseAtk": 1300,
-    "baseDef": 900,
-    "baseHp": 1600,
-    "skills": ["lightning_bolt", "wind_speed"],
-    "evolutionTree": "thunder_tree"
+    "baseAtk": 1400,
+    "baseDef": 980,
+    "baseHp": 1800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
   },
   {
-    "id": "fire_monster_001",
-    "name": "炎魔",
+    "id": "monster_idx_39",
+    "name": "炎魔 · Phase 2",
     "attribute": "fire",
     "race": "demon",
     "rarity": "N",
-    "baseAtk": 800,
-    "baseDef": 600,
-    "baseHp": 1000,
-    "skills": ["fire_ball"],
-    "evolutionTree": "fire_monster_tree"
+    "baseAtk": 900,
+    "baseDef": 680,
+    "baseHp": 1200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_40",
+    "name": "岩石巨兵 · Phase 2",
+    "attribute": "earth",
+    "race": "warrior",
+    "rarity": "R",
+    "baseAtk": 1400,
+    "baseDef": 2080,
+    "baseHp": 3000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_41",
+    "name": "圣精灵 · Phase 3",
+    "attribute": "light",
+    "race": "spellcaster",
+    "rarity": "R",
+    "baseAtk": 1000,
+    "baseDef": 2160,
+    "baseHp": 3000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_42",
+    "name": "宝贝龙 · Phase 3",
+    "attribute": "wind",
+    "race": "dragon",
+    "rarity": "N",
+    "baseAtk": 1400,
+    "baseDef": 860,
+    "baseHp": 1800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_43",
+    "name": "炎剑士 · Phase 3",
+    "attribute": "fire",
+    "race": "warrior",
+    "rarity": "SR",
+    "baseAtk": 2000,
+    "baseDef": 1760,
+    "baseHp": 3000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_44",
+    "name": "真红眼黑龙 · Phase 3",
+    "attribute": "dark",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 2600,
+    "baseDef": 2160,
+    "baseHp": 3600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_45",
+    "name": "黑魔导女孩 · Phase 3",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "SR",
+    "baseAtk": 2200,
+    "baseDef": 1860,
+    "baseHp": 3200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_46",
+    "name": "恶魔之召唤 · Phase 3",
+    "attribute": "dark",
+    "race": "demon",
+    "rarity": "SSR",
+    "baseAtk": 2700,
+    "baseDef": 1360,
+    "baseHp": 3400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_47",
+    "name": "人造人-念力震慑者 · Phase 3",
+    "attribute": "dark",
+    "race": "spirit",
+    "rarity": "SSR",
+    "baseAtk": 2600,
+    "baseDef": 1660,
+    "baseHp": 3500,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_48",
+    "name": "龙破坏之剑士 · Phase 3",
+    "attribute": "earth",
+    "race": "warrior",
+    "rarity": "SSR",
+    "baseAtk": 2800,
+    "baseDef": 2460,
+    "baseHp": 3900,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_49",
+    "name": "电子龙 · Phase 3",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 2300,
+    "baseDef": 1760,
+    "baseHp": 3400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_50",
+    "name": "沉默魔导士 · Phase 3",
+    "attribute": "light",
+    "race": "spellcaster",
+    "rarity": "SSR",
+    "baseAtk": 2500,
+    "baseDef": 2160,
+    "baseHp": 3600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_51",
+    "name": "炎帝蓝龙 · Phase 3",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 3700,
+    "baseDef": 2960,
+    "baseHp": 5400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_52",
+    "name": "冰霜帝王 · Phase 3",
+    "attribute": "water",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 3400,
+    "baseDef": 2760,
+    "baseHp": 5200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_53",
+    "name": "栗子球 · Phase 3",
+    "attribute": "dark",
+    "race": "fiend",
+    "rarity": "SR",
+    "baseAtk": 500,
+    "baseDef": 360,
+    "baseHp": 1600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_54",
+    "name": "蓝眼幼龙 · Phase 3",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1700,
+    "baseDef": 1360,
+    "baseHp": 2400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_55",
+    "name": "火焰幼龙 · Phase 3",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1600,
+    "baseDef": 1160,
+    "baseHp": 2200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_56",
+    "name": "树人守卫 · Phase 3",
+    "attribute": "earth",
+    "race": "elf",
+    "rarity": "R",
+    "baseAtk": 1200,
+    "baseDef": 1660,
+    "baseHp": 2900,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_57",
+    "name": "暗影精灵 · Phase 3",
+    "attribute": "dark",
+    "race": "spirit",
+    "rarity": "R",
+    "baseAtk": 1400,
+    "baseDef": 960,
+    "baseHp": 1900,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_58",
+    "name": "雷鸟 · Phase 3",
+    "attribute": "wind",
+    "race": "bird",
+    "rarity": "R",
+    "baseAtk": 1500,
+    "baseDef": 1060,
+    "baseHp": 2000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_59",
+    "name": "炎魔 · Phase 3",
+    "attribute": "fire",
+    "race": "demon",
+    "rarity": "N",
+    "baseAtk": 1000,
+    "baseDef": 760,
+    "baseHp": 1400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_60",
+    "name": "岩石巨兵 · Phase 3",
+    "attribute": "earth",
+    "race": "warrior",
+    "rarity": "R",
+    "baseAtk": 1500,
+    "baseDef": 2160,
+    "baseHp": 3200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_61",
+    "name": "圣精灵 · Phase 4",
+    "attribute": "light",
+    "race": "spellcaster",
+    "rarity": "R",
+    "baseAtk": 1100,
+    "baseDef": 2240,
+    "baseHp": 3200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_62",
+    "name": "宝贝龙 · Phase 4",
+    "attribute": "wind",
+    "race": "dragon",
+    "rarity": "N",
+    "baseAtk": 1500,
+    "baseDef": 940,
+    "baseHp": 2000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_63",
+    "name": "炎剑士 · Phase 4",
+    "attribute": "fire",
+    "race": "warrior",
+    "rarity": "SR",
+    "baseAtk": 2100,
+    "baseDef": 1840,
+    "baseHp": 3200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_64",
+    "name": "真红眼黑龙 · Phase 4",
+    "attribute": "dark",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 2700,
+    "baseDef": 2240,
+    "baseHp": 3800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_65",
+    "name": "黑魔导女孩 · Phase 4",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "SR",
+    "baseAtk": 2300,
+    "baseDef": 1940,
+    "baseHp": 3400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_66",
+    "name": "恶魔之召唤 · Phase 4",
+    "attribute": "dark",
+    "race": "demon",
+    "rarity": "SSR",
+    "baseAtk": 2800,
+    "baseDef": 1440,
+    "baseHp": 3600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_67",
+    "name": "人造人-念力震慑者 · Phase 4",
+    "attribute": "dark",
+    "race": "spirit",
+    "rarity": "SSR",
+    "baseAtk": 2700,
+    "baseDef": 1740,
+    "baseHp": 3700,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_68",
+    "name": "龙破坏之剑士 · Phase 4",
+    "attribute": "earth",
+    "race": "warrior",
+    "rarity": "SSR",
+    "baseAtk": 2900,
+    "baseDef": 2540,
+    "baseHp": 4100,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_69",
+    "name": "电子龙 · Phase 4",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 2400,
+    "baseDef": 1840,
+    "baseHp": 3600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_70",
+    "name": "沉默魔导士 · Phase 4",
+    "attribute": "light",
+    "race": "spellcaster",
+    "rarity": "SSR",
+    "baseAtk": 2600,
+    "baseDef": 2240,
+    "baseHp": 3800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_71",
+    "name": "炎帝蓝龙 · Phase 4",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 3800,
+    "baseDef": 3040,
+    "baseHp": 5600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_72",
+    "name": "冰霜帝王 · Phase 4",
+    "attribute": "water",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 3500,
+    "baseDef": 2840,
+    "baseHp": 5400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_73",
+    "name": "栗子球 · Phase 4",
+    "attribute": "dark",
+    "race": "fiend",
+    "rarity": "SR",
+    "baseAtk": 600,
+    "baseDef": 440,
+    "baseHp": 1800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_74",
+    "name": "蓝眼幼龙 · Phase 4",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1800,
+    "baseDef": 1440,
+    "baseHp": 2600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_75",
+    "name": "火焰幼龙 · Phase 4",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1700,
+    "baseDef": 1240,
+    "baseHp": 2400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_76",
+    "name": "树人守卫 · Phase 4",
+    "attribute": "earth",
+    "race": "elf",
+    "rarity": "R",
+    "baseAtk": 1300,
+    "baseDef": 1740,
+    "baseHp": 3100,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_77",
+    "name": "暗影精灵 · Phase 4",
+    "attribute": "dark",
+    "race": "spirit",
+    "rarity": "R",
+    "baseAtk": 1500,
+    "baseDef": 1040,
+    "baseHp": 2100,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_78",
+    "name": "雷鸟 · Phase 4",
+    "attribute": "wind",
+    "race": "bird",
+    "rarity": "R",
+    "baseAtk": 1600,
+    "baseDef": 1140,
+    "baseHp": 2200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_79",
+    "name": "炎魔 · Phase 4",
+    "attribute": "fire",
+    "race": "demon",
+    "rarity": "N",
+    "baseAtk": 1100,
+    "baseDef": 840,
+    "baseHp": 1600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_80",
+    "name": "岩石巨兵 · Phase 4",
+    "attribute": "earth",
+    "race": "warrior",
+    "rarity": "R",
+    "baseAtk": 1600,
+    "baseDef": 2240,
+    "baseHp": 3400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_81",
+    "name": "圣精灵 · Phase 5",
+    "attribute": "light",
+    "race": "spellcaster",
+    "rarity": "R",
+    "baseAtk": 1200,
+    "baseDef": 2320,
+    "baseHp": 3400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_82",
+    "name": "宝贝龙 · Phase 5",
+    "attribute": "wind",
+    "race": "dragon",
+    "rarity": "N",
+    "baseAtk": 1600,
+    "baseDef": 1020,
+    "baseHp": 2200,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_83",
+    "name": "炎剑士 · Phase 5",
+    "attribute": "fire",
+    "race": "warrior",
+    "rarity": "SR",
+    "baseAtk": 2200,
+    "baseDef": 1920,
+    "baseHp": 3400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_84",
+    "name": "真红眼黑龙 · Phase 5",
+    "attribute": "dark",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 2800,
+    "baseDef": 2320,
+    "baseHp": 4000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_85",
+    "name": "黑魔导女孩 · Phase 5",
+    "attribute": "dark",
+    "race": "spellcaster",
+    "rarity": "SR",
+    "baseAtk": 2400,
+    "baseDef": 2020,
+    "baseHp": 3600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_86",
+    "name": "恶魔之召唤 · Phase 5",
+    "attribute": "dark",
+    "race": "demon",
+    "rarity": "SSR",
+    "baseAtk": 2900,
+    "baseDef": 1520,
+    "baseHp": 3800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_87",
+    "name": "人造人-念力震慑者 · Phase 5",
+    "attribute": "dark",
+    "race": "spirit",
+    "rarity": "SSR",
+    "baseAtk": 2800,
+    "baseDef": 1820,
+    "baseHp": 3900,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_88",
+    "name": "龙破坏之剑士 · Phase 5",
+    "attribute": "earth",
+    "race": "warrior",
+    "rarity": "SSR",
+    "baseAtk": 3000,
+    "baseDef": 2620,
+    "baseHp": 4300,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_89",
+    "name": "电子龙 · Phase 5",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 2500,
+    "baseDef": 1920,
+    "baseHp": 3800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_90",
+    "name": "沉默魔导士 · Phase 5",
+    "attribute": "light",
+    "race": "spellcaster",
+    "rarity": "SSR",
+    "baseAtk": 2700,
+    "baseDef": 2320,
+    "baseHp": 4000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_91",
+    "name": "炎帝蓝龙 · Phase 5",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 3900,
+    "baseDef": 3120,
+    "baseHp": 5800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_92",
+    "name": "冰霜帝王 · Phase 5",
+    "attribute": "water",
+    "race": "dragon",
+    "rarity": "SSR",
+    "baseAtk": 3600,
+    "baseDef": 2920,
+    "baseHp": 5600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_93",
+    "name": "栗子球 · Phase 5",
+    "attribute": "dark",
+    "race": "fiend",
+    "rarity": "SR",
+    "baseAtk": 700,
+    "baseDef": 520,
+    "baseHp": 2000,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_94",
+    "name": "蓝眼幼龙 · Phase 5",
+    "attribute": "light",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1900,
+    "baseDef": 1520,
+    "baseHp": 2800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_95",
+    "name": "火焰幼龙 · Phase 5",
+    "attribute": "fire",
+    "race": "dragon",
+    "rarity": "R",
+    "baseAtk": 1800,
+    "baseDef": 1320,
+    "baseHp": 2600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_96",
+    "name": "树人守卫 · Phase 5",
+    "attribute": "earth",
+    "race": "elf",
+    "rarity": "R",
+    "baseAtk": 1400,
+    "baseDef": 1820,
+    "baseHp": 3300,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_97",
+    "name": "暗影精灵 · Phase 5",
+    "attribute": "dark",
+    "race": "spirit",
+    "rarity": "R",
+    "baseAtk": 1600,
+    "baseDef": 1120,
+    "baseHp": 2300,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_98",
+    "name": "雷鸟 · Phase 5",
+    "attribute": "wind",
+    "race": "bird",
+    "rarity": "R",
+    "baseAtk": 1700,
+    "baseDef": 1220,
+    "baseHp": 2400,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_99",
+    "name": "炎魔 · Phase 5",
+    "attribute": "fire",
+    "race": "demon",
+    "rarity": "N",
+    "baseAtk": 1200,
+    "baseDef": 920,
+    "baseHp": 1800,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
+  },
+  {
+    "id": "monster_idx_100",
+    "name": "岩石巨兵 · Phase 5",
+    "attribute": "earth",
+    "race": "warrior",
+    "rarity": "R",
+    "baseAtk": 1700,
+    "baseDef": 2320,
+    "baseHp": 3600,
+    "skills": [
+      "fire_ball",
+      "shadow_strike"
+    ]
   }
 ]
