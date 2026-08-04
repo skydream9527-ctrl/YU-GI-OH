@@ -4,10 +4,10 @@
 
     <!-- 开发者 / 测试模式工具箱 -->
     <section class="settings-section test-section">
-      <h2 class="section-title">⚡ 一键体验全阵容 (Test Mode)</h2>
-      <p class="section-desc">快捷获得 100,000 金币、10,000 钻石及 UR 级“青眼白龙”、“黑魔导士”与“三幻神”全套神卡</p>
+      <h2 class="section-title">⚡ 一键无限金币 & 解锁全 100 种卡牌 (God Test Mode)</h2>
+      <p class="section-desc">测试专用：瞬间获得 999,999,999 无限金币、999,999 钻石，并一键解锁全 100 种怪兽卡牌！</p>
       <button class="unlock-btn" @click="unlockAllTest">
-        🚀 一键获得全怪兽卡组 & 资源
+        🚀 一键获得无限金币/钻石 & 解锁全 100 种怪兽卡片
       </button>
     </section>
 
@@ -33,15 +33,19 @@
       <h2 class="section-title">📊 决斗者统计</h2>
       <div class="info-item">
         <span>当前版本</span>
-        <span class="info-val">v2.0.0 (Web 重塑版)</span>
+        <span class="info-val">v2.0.0 (全 100 种怪兽测试版)</span>
       </div>
       <div class="info-item">
         <span>怪兽收藏数</span>
         <span class="info-val">{{ gameStore.cards.length }} 张</span>
       </div>
       <div class="info-item">
-        <span>已通关关卡数</span>
-        <span class="info-val">{{ gameStore.progress.completedLevels.length }} 关</span>
+        <span>当前金币</span>
+        <span class="info-val">💰 {{ gameStore.player.gold.toLocaleString() }}</span>
+      </div>
+      <div class="info-item">
+        <span>当前钻石</span>
+        <span class="info-val">💎 {{ gameStore.player.gems.toLocaleString() }}</span>
       </div>
     </section>
   </div>
@@ -51,25 +55,13 @@
 import { ref, onMounted } from 'vue'
 import { useGameStore } from '@/stores/gameStore.js'
 import { exportGame, importGame, clearGame } from '@/utils/storage.js'
-import { createBattleMonster } from '@/utils/battle.js'
-import monstersData from '@/data/monsters.json'
 
 const gameStore = useGameStore()
 const fileInput = ref(null)
 
 function unlockAllTest() {
-  gameStore.player.gold += 100000
-  gameStore.player.gems += 10000
-
-  monstersData.forEach(m => {
-    const card = createBattleMonster(m, 10)
-    gameStore.addCard(card)
-  })
-
-  // Set team to top 4 UR cards
-  gameStore.team = gameStore.cards.slice(0, 4)
-  gameStore.saveGameData()
-  alert('🎉 已成功获得 100,000 金币、10,000 钻石及全套神级怪兽卡片！')
+  gameStore.unlockAllCardsAndInfiniteResources()
+  alert('🎉 已成功为您注入 999,999,999 无限金币、999,999 钻石，并解锁全 100 种怪兽卡牌！')
 }
 
 function exportSave() {
@@ -150,7 +142,7 @@ onMounted(() => {
 
 .test-section {
   border-color: #00f0ff;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
 }
 
 .section-title {
@@ -173,7 +165,8 @@ onMounted(() => {
   border: none;
   border-radius: 20px;
   cursor: pointer;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  width: 100%;
 }
 
 .btn-group {

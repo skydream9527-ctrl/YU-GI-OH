@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { saveGame, loadGame } from '@/utils/storage.js'
+import monstersData from '@/data/monsters.json'
+import { createBattleMonster } from '@/utils/battle.js'
 
 const MAX_TEAM_SIZE = 4
 const MAX_LEVEL = 100
@@ -34,7 +36,7 @@ export const useGameStore = defineStore('game', () => {
   })
 
   const teamPower = computed(() => {
-    return team.value.reduce((sum, card) => sum + card.atk, 0)
+    return team.value.reduce((sum, card) => sum + (card.atk || 0), 0)
   })
 
   function initializeGame() {
@@ -48,6 +50,23 @@ export const useGameStore = defineStore('game', () => {
       progress.value = saved.progress || progress.value
       pity.value = saved.pity || pity.value
     }
+  }
+
+  function unlockAllCardsAndInfiniteResources() {
+    player.value.name = '暗黑决斗者·海马'
+    player.value.gold = 999999999
+    player.value.gems = 999999
+    player.value.level = 99
+
+    const all100Cards = monstersData.map((m, idx) => {
+      return createBattleMonster(m, 10 + (idx % 10))
+    })
+
+    cards.value = all100Cards
+
+    // Set top 4 LR monsters as initial team
+    team.value = all100Cards.slice(0, 4)
+    saveGameData()
   }
 
   function saveGameData() {
@@ -128,6 +147,7 @@ export const useGameStore = defineStore('game', () => {
     pity,
     teamPower,
     initializeGame,
+    unlockAllCardsAndInfiniteResources,
     saveGameData,
     addCard,
     addToTeam,
