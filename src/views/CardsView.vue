@@ -65,6 +65,7 @@ import EvolutionModal from '@/components/EvolutionModal.vue'
 import FusionModal from '@/components/FusionModal.vue'
 import monstersData from '@/data/monsters.json'
 import { createBattleMonster } from '@/utils/battle.js'
+import { sounds } from '@/utils/sound.js'
 
 const gameStore = useGameStore()
 
@@ -93,10 +94,12 @@ const filteredCards = computed(() => {
 })
 
 function selectCard(card) {
+  sounds.playDraw()
   selectedCard.value = card
 }
 
 function openEvolution(card) {
+  sounds.playSummon()
   evolutionMonster.value = card || gameStore.cards[0]
   showEvolutionModal.value = true
   selectedCard.value = null
