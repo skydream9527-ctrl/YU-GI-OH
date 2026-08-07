@@ -14,6 +14,13 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
+import { useGameStore } from '@/stores/gameStore.js'
+
+const gameStore = useGameStore()
+onMounted(() => {
+  gameStore.initializeGame()
+})
 </script>
 
 <style scoped>
